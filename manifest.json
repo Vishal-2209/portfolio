@@ -1,0 +1,24 @@
+{
+  "name": "Vishal Aidasani | Portfolio",
+  "short_name": "Vishal Portfolio",
+  "description": "Python Developer & Agentic AI Engineer Portfolio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#120027",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon_square.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon_square.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

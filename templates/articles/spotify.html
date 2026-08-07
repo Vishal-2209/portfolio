@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Spotify Didn't Invent Streaming. It Destroyed Piracy. | Vishal Aidasani</title>
+<meta name="description" content="How Spotify didn't invent streaming — it destroyed piracy. A deep dive into Spotify's origin story, backend architecture, and the engineering that changed music forever."/>
+<meta name="keywords" content="spotify architecture, spotify engineering, pirate bay vs spotify, music streaming history, backend architecture, system design, vishal aidasani, va7"/>
+<link rel="canonical" href="https://www.va7.dev/articles/spotify-from-piracy-to-platform"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.va7.dev/articles/spotify-from-piracy-to-platform"/>
+<meta property="og:title" content="Spotify Didn't Invent Streaming. It Destroyed Piracy."/>
+<meta property="og:description" content="A deep dive into Spotify's origin story, backend architecture, and the engineering that changed music forever."/>
+<meta property="og:image" content="https://miro.medium.com/v2/resize:fill:1200:630/0*WRfofGXAGcYwVEz3"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:site_name" content="Vishal Aidasani Portfolio"/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="article:published_time" content="2026-05-14T08:00:00+00:00"/>
+<meta property="article:modified_time" content="2026-05-14T08:00:00+00:00"/>
+<meta property="article:author" content="Vishal Aidasani"/>
+<meta property="article:tag" content="Startup"/>
+<meta property="article:tag" content="Technology"/>
+<meta property="article:tag" content="Business"/>
+<meta property="article:tag" content="Architecture"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://www.va7.dev/articles/spotify-from-piracy-to-platform"/>
+<meta name="twitter:title" content="Spotify Didn't Invent Streaming. It Destroyed Piracy."/>
+<meta name="twitter:description" content="A deep dive into Spotify's origin story, backend architecture, and the engineering that changed music forever."/>
+<meta name="twitter:image" content="https://miro.medium.com/v2/resize:fill:1200:630/0*WRfofGXAGcYwVEz3"/>
+<meta name="twitter:creator" content="@vishal_aidasani"/>
+<meta name="theme-color" content="#120027ff"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.va7.dev/articles/spotify-from-piracy-to-platform"
+  },
+  "headline": "Spotify Didn't Invent Streaming. It Destroyed Piracy.",
+  "description": "How Spotify didn't invent streaming — it destroyed piracy. A deep dive into Spotify's origin story, backend architecture, and the engineering that changed music forever.",
+  "image": "https://miro.medium.com/v2/resize:fill:1200:630/0*WRfofGXAGcYwVEz3",
+  "author": {
+    "@type": "Person",
+    "name": "Vishal Aidasani",
+    "url": "https://www.va7.dev"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Vishal Aidasani",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.va7.dev/static/image.png"
+    }
+  },
+  "datePublished": "2026-05-14T08:00:00+00:00",
+  "dateModified": "2026-05-14T08:00:00+00:00"
+}
+</script>
+{% endblock %}
+
+{% block navigation %}
+<nav class="fixed top-0 inset-x-0 z-50 bg-[#0a0a0b]/75 backdrop-blur-xl border-b border-white/[0.04]">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="{{ url_for('homepage') }}" class="font-heading font-semibold text-lg tracking-tight text-white">Vishal Aidasani</a>
+    <div class="hidden sm:flex gap-8 text-sm font-medium">
+      <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors">About</a>
+      <a href="{{ url_for('homepage') }}#projects" class="hover:text-white transition-colors">Projects</a>
+      <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors">Experience</a>
+      <a href="{{ url_for('articles') }}" class="text-white nav-active">Articles</a>
+      <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors">Stack</a>
+      <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors">Contact</a>
+      <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-4 py-1.5 -my-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors ml-2">Resume</a>
+    </div>
+    <button id="mobile-menu-btn" class="sm:hidden p-2 -mr-2 text-zinc-400 hover:text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    </button>
+  </div>
+</nav>
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#0a0a0b] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
+  <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-zinc-400 hover:text-white transition-colors">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  </button>
+  <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors mobile-link">About</a>
+  <a href="{{ url_for('homepage') }}#projects" class="hover:text-white transition-colors mobile-link">Projects</a>
+  <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors mobile-link">Experience</a>
+  <a href="{{ url_for('articles') }}" class="text-white mobile-link">Articles</a>
+  <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors mobile-link">Stack</a>
+  <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors mobile-link">Contact</a>
+  <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-8 py-3 rounded-full border border-white/20 hover:bg-white/10 transition-colors mt-4">Resume</a>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<main class="max-w-3xl mx-auto px-6 pt-32 pb-20">
+
+  <header class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <a href="{{ url_for('articles') }}" class="text-xs font-medium text-zinc-600 hover:text-zinc-400 transition-colors">&larr; Articles</a>
+      <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+      <span class="text-xs text-zinc-600">May 14, 2026</span>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Technical Writing</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Architecture</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Startup</span>
+    </div>
+
+    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">Spotify Didn't Invent Streaming. It Destroyed Piracy. And That Changed Everything.</h1>
+
+    <p class="text-lg text-zinc-400 leading-relaxed mb-8">People call it a startup story. It's not. It's a war story. On one side: A multi-billion dollar industry that controlled music. On the other: Millions of people who just wanted to listen to songs without paying $10 per album.</p>
+
+    <div class="flex items-center gap-4 pb-8 border-b border-white/[0.04]">
+      <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden">
+        <img src="{{ url_for('static', filename='avatar_1777214249.jpg') }}" alt="Vishal Aidasani" class="w-full h-full object-cover"/>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-white">Vishal Aidasani</p>
+        <p class="text-xs text-zinc-600">9 min read</p>
+      </div>
+      <a href="https://medium.com/@vishalaidasani16121991/spotify-didnt-invent-streaming-it-destroyed-piracy-and-that-changed-everything-822028cdff6f" target="_blank" class="ml-auto text-xs font-medium text-zinc-600 hover:text-zinc-400 transition-colors flex items-center gap-1.5">
+        Read on Medium
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <article class="article-content">
+
+    <!-- ARTICLE CONTENT START -->
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Neither side would budge. The industry tightened its grip. The people found The Pirate Bay. Then in 2006, two guys from Sweden said: "What if there's a third option?"</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*tAQIwevCtFgPAqUC" alt="Spotify Early Days" class="w-full rounded-2xl border border-white/[0.06] mb-8 outline outline-2 outline-white/20 outline-offset-4 bg-[#ffffff] p-2"/>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The System Was Broken. The Industry Didn't Care.</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Go back to 2005. The music industry is drowning in arrogance. They've spent decades conditioning people to accept that music costs money, real money. $0.99 per song. $9.99 per album. Buy it for your phone. Buy it for your car. Buy it again for your laptop. They thought they owned the market. They didn't own anything except leverage. People were pissed. Not mildly frustrated. Pissed.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Why should you pay $10 for one song you actually want on an album of 12 garbage fillers? Why should you own a CD and still not have legal rights to play it on your phone? Why does Apple get to be the gatekeeper of every song you've ever purchased? The music industry's answer to this was lawsuits. Hundreds of them. They sued teenagers. They sued single mothers. They sued anyone who touched a torrent. The message was clear: Don't fuck with us. It didn't work.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">In 2003, The Pirate Bay arrived with a middle finger and a skull logo. It wasn't pretty. It wasn't smooth. But it gave people what they actually wanted: any song, free, no lectures. Within years, billions of songs were being shared. The music industry's revenue collapsed. Artists panicked. Labels hemorrhaged money. For the first time in history, the gatekeepers had lost control. Everyone assumed the industry would win. They always do. They have lawyers, politicians, and centuries of precedent. What chance did a file-sharing website have against that machine?</p>
+
+    <div style="background: #ffffff; padding: 16px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.15); margin-bottom: 2rem;">
+      <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*juPBn6yxXtXLu2Pu" alt="Pirate Bay vs Music Industry" style="width: 100%; border-radius: 12px; display: block;"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Then Daniel Ek and Martin Lorentzon decided the industry was wrong. These two guys from Sweden looked at the chaos and saw something nobody else could: the industry wasn't losing to criminals. It was losing to its own stupidity.</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*dU_X8YK-7gEjbHl8.png" alt="Daniel Ek and Martin Lorentzon" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Crazy Idea That Everyone Said Would Fail</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">They came back to the industry with a proposal so radical that music executives literally laughed in their faces. "We want to stream every song ever made. For free, with ads. Or $10/month with no ads. We'll pay you from every subscription. We'll be legal. And we'll kill Pirate Bay." The room went silent. Not because they were intrigued. Because they thought it was insane.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Think about this from the industry's perspective: You just spent five years suing file-sharers into oblivion. You've built your entire future around protecting scarcity and controlling distribution. You make billions from charging $10 per album. And now some kid from Sweden wants to give music away and you're supposed to trust him? The traditional music business model was built on one principle: Make music rare. Make people pay to access it. Spotify's model was the inverse: Make music infinite. Make it so cheap that piracy becomes pointless. Make so much volume that the per-unit price doesn't matter.</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*WRfofGXAGcYwVEz3" alt="Spotify Business Model" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">It was insane. It was also brilliant. But here's the thing: Ek and Lorentzon weren't guessing. They understood what the industry's own data screamed at them, people weren't stealing music because they were criminals. They were stealing because the industry made it impossible to legally get what they wanted. The data showed it. The piracy numbers proved it. The industry just didn't want to admit it.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Technology Nobody Thought Was Necessary</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's where Spotify separated itself from every competitor that came after: They didn't just build an app. They built a revolution. In 2006, streaming music was a joke. YouTube was three years old and could barely handle video. Bandwidth was expensive. Phone networks were slow. The idea of streaming CD-quality music to millions of simultaneous users seemed mathematically impossible. Everyone in the industry said the same thing: "Wait for technology to get better. Then we'll stream music." Spotify said something different: "We're not waiting. We're building it now. Our engineers will fix what technology can't."</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*JqUITt-58nTxZGHg" alt="Spotify Technology" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">They invented everything from scratch. Custom streaming protocols meant Spotify's engineers didn't use standard HTTP like YouTube. Instead, they built proprietary protocols that could deliver high-quality audio with a fraction of the bandwidth. They didn't accept existing limitations, they rewrote the rules. And here's the kicker: they used the same P2P technology that powered The Pirate Bay. But instead of distributing pirated content, they used it to distribute licensed music. Users downloaded from each other instead of from central servers. The system got faster the more people used it. It was elegant. It was ruthless. It was genius.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Competitors watched all this happen and thought: "That's too complicated. Too risky. Too different from how YouTube does it." They were wrong. Every shortcut they took in engineering became a bottleneck later. Spotify's obsession with doing things right, even when the "right way" didn't exist yet, became an unbeatable advantage. Apple had billions. Google had YouTube. Amazon had AWS. None of it mattered. Spotify had built something that worked when it shouldn't have been possible.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Business Model That Broke Every Rule</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Most companies ask: "How do we make money as fast as possible?" Spotify asked something different: "How do we make money sustainably while destroying piracy?" The freemium model sounds simple. It wasn't. The free tier had to be good enough to attract millions of users, but bad enough that premium felt like the obvious choice. Ads interrupting every few songs. Lower audio quality. Shuffle-only on mobile. The limitations had to sting just enough that people paying $10/month felt like they were making a smart choice. Get it wrong and Spotify dies two ways: either nobody pays because free is good enough, or everyone pirates because free is annoying. Ek and Lorentzon found the exact line between "mildly irritating" and "tolerable," and they walked it perfectly.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The premium tier was $10/month. Ad-free. High quality. Offline downloads. No shuffle bullshit. It was expensive enough to generate real revenue per user. Cheap enough that people didn't feel robbed. And most importantly, it was cheaper than a single album on iTunes. Here's the psychological bomb they dropped: "Your entire music library, forever, for the price of one album per month." It was genius. But the real genius? They didn't hide how they distributed money. 70% of subscription revenue went to record labels. Direct payouts to artists per stream. No black box math. No hidden algorithms. They walked into the music industry and said: "We're not going to cheat you. We're going to make you richer." The labels said: "Sure, fine. Whatever." Then Spotify made them billions and their skepticism evaporated.</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*ceEji3qyccltyrdn" alt="Spotify Revenue Model" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The War Wasn't Over. It Just Changed Fronts.</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Spotify's success didn't bring peace. It brought a new conflict. Record labels tried everything. They delayed licensing. They played hardball in negotiations. Some bought stakes in Spotify itself, not to support it, but to control it, to slow it down, to make sure their old business model could survive a little longer. It didn't matter. Once people tasted unlimited music at $10/month, going back to $0.99 per song felt insane. The labels realized they were fighting physics. You can't un-invent a better system.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">But then the artists started screaming.</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Y__ATnacjkz_Au1C.jpg" alt="Artist vs Spotify" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">"You're paying us fractions of pennies per stream. A million streams earns me $3,000. A million downloads on iTunes earned me $300,000." They had a point. And Spotify couldn't lie about it. The conversation got uncomfortable. Taylor Swift pulled her music. Thom Yorke called it exploitation. Artists organized boycotts. The pain was real and justified.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's where most people get it wrong: Spotify didn't create the problem. The internet did. Once digital distribution became free and perfect (thanks, Pirate Bay), scarcity died. Digital goods don't follow the same economic laws as physical albums. You can't sell that which can be infinitely replicated for the same price. The choice wasn't "streaming vs. album sales." The choice was "streaming vs. piracy." And in that choice, Spotify tripled artist revenue compared to what piracy paid them. Spoiler: Piracy pays zero dollars.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Yes, the per-stream rate sucks. Yes, it's lower than per-album rates. But the volume, the sheer astronomical volume, meant artists collectively earned more through Spotify than they did when they were being pirated by millions. Is it fair? That's not my argument to make. But it's not Spotify's fault that the music industry built their entire economics around scarcity in an age of infinite digital copies.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Why Spotify Actually Won (When They Should Have Lost)</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The numbers tell the story. Over 600 million users. Not subscribers, users. Hundreds of millions of people wake up and open Spotify first. Tens of billions in annual revenue. Artists are making more from Spotify than they ever made from iTunes piracy combined. The music industry, which was hemorrhaging in 2000-2010, is now growing again.</p>
+
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*Iw_6Tj53AZrQf5-y8sdUPA.png" alt="Spotify Growth" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The mind-blowing part? None of this was inevitable. Apple had more money than Spotify. Apple had iTunes. Apple had Steve Jobs' reality distortion field. Yet iTunes Music went nowhere. Apple tried to compete by buying Beats and making Apple Music, and it's now a forgotten option in most people's phones. YouTube had more users. Amazon had more infrastructure. Google had more data. Microsoft had cloud resources. Yet Spotify won.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Not because they outspent anyone. Not because they had a bigger team. Not because they launched first. They won because they understood something deeper: business is about psychology, not technology. They understood that piracy wasn't a criminal phenomenon, it was a customer feedback mechanism. Millions of people were telling the industry: "This is what we want. This is what we'll pay for. Stop fighting us and give it to us." Then they built something better than piracy and cheaper than albums. And it worked.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Competitors kept asking: "How do we protect the old system?" Spotify asked: "How do we destroy the old system and build a new one?" That difference is everything.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Actual Lesson Here</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Everyone keeps missing what Spotify actually did. They didn't disrupt music streaming. Streaming was already being disrupted, by pirates. Spotify disrupted piracy. Think about that. A legal company with a business model that made the music industry richer actually killed file-sharing faster than all the lawsuits combined. Not by fighting it. By making it irrelevant.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">That's the real lesson: Problems don't disappear when you ignore them or fight them. They disappear when you solve them better than the alternative. The music industry spent years suing teenagers and trying to protect a model that was already dead. Spotify spent years building a better mousetrap and a fairer system. The industry lost anyway, but at least Spotify got rich doing it.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's what Spotify proved. Piracy isn't greed. It's impatience, people don't steal when buying feels fair and easy. Freemium isn't a gimmick. It's permission to try, free users become paying users when they're convinced of the value. Transparency isn't weakness. It's trust, the music industry's black-box accounting destroyed artists while Spotify's open revenue sharing didn't. Technology matters less than psychology. P2P protocols and custom streaming are cool, but believing you could make it work mattered more.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Spotify didn't beat Apple, YouTube, or Amazon. It beat the idea that "that's just how the industry works." And in doing so, it didn't just save the music industry. It saved the idea that you can still make things people love, at prices they can afford, and make everyone richer in the process. That's worth more than any billion-dollar valuation.</p>
+
+    <p class="text-zinc-500 leading-relaxed text-[15px] italic mb-8">What's your take? Do you think Spotify got the artist payment rates right, or are the per-stream payouts still exploitation in a different form? Drop your thoughts in the comments. I genuinely want to hear where you stand on this one.</p>
+
+    <!-- ARTICLE CONTENT END -->
+
+  </article>
+
+  <footer class="mt-16 pt-8 border-t border-white/[0.04]">
+    <div class="flex items-center justify-between">
+      <a href="{{ url_for('articles') }}" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors">
+        &larr; All Articles
+      </a>
+      <a href="https://medium.com/@vishalaidasani16121991/spotify-didnt-invent-streaming-it-destroyed-piracy-and-that-changed-everything-822028cdff6f" target="_blank" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors flex items-center gap-2">
+        View on Medium
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+{{ super() }}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+
+      const closeMenu = () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+      };
+
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+    }
+  });
+</script>
+{% endblock %}

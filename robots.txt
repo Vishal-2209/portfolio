@@ -1,0 +1,8 @@
+# robots.txt for va7.dev
+# Tells search engine crawlers which pages to index
+
+User-agent: *
+Allow: /
+
+# Point to sitemap
+Sitemap: https://www.va7.dev/sitemap.xml
