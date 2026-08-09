@@ -88,6 +88,10 @@ def redirect_whatsapp():
 def redirect_resume():
     return redirect("/static/Vishal_Aidasani_Resume.pdf")
 
+@app.route('/success')
+def success():
+    return render_template('success.html')
+
 @app.errorhandler(404)
 def page_not_found(e):
     return render_template('404.html')
