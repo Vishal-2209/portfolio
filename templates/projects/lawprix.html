@@ -203,20 +203,36 @@
     </div>
 
   </div>
-</div>
 
-<div class="flex flex-wrap gap-3 mb-12">
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Django</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">React.js</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Supabase</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">JWT</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">OpenRouter API</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">scikit-learn</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Python</span>
-</div>
+{% endblock %}
 
-<a href="https://lawprix.va7.dev" target="_blank" class="inline-flex items-center gap-2 px-8 py-4 rounded-md bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
-  Visit LawPrix.com
-  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-</a>
+{% block project_action_url %}https://lawprix.va7.dev{% endblock %}
+{% block project_action_text %}Visit LawPrix.com{% endblock %}
+
+{% block project_screenshots %}
+<div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/lawprix/1.png') }}" alt="LawPrix Screenshot 1" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/lawprix/2.png') }}" alt="LawPrix Screenshot 2" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/lawprix/3.png') }}" alt="LawPrix Screenshot 3" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/lawprix/4.png') }}" alt="LawPrix Screenshot 4" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/lawprix/5.png') }}" alt="LawPrix Screenshot 5" class="w-full h-full object-cover object-top"/>
+</div>
+{% endblock %}
+
+{% block project_tags %}
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Django</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">React.js</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Supabase</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">JWT</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">OpenRouter API</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">scikit-learn</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Python</span>
 {% endblock %}

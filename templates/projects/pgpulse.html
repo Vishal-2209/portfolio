@@ -9,22 +9,56 @@
 <meta property="og:url" content="https://www.va7.dev/projects/pgpulse"/>
 <meta property="og:title" content="PGPulse Case Study — AI-Powered Management System"/>
 <meta property="og:description" content="Read how PGPulse automates PG operations with React, Django, InsightFace, and Scikit-Learn."/>
-<meta property="og:image" content="https://www.va7.dev/static/pgpulse-logo.png"/>
+<meta property="og:image" content="https://www.va7.dev/static/project%20images/pgpulse/1.webp"/>
 
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:url" content="https://www.va7.dev/projects/pgpulse"/>
 <meta name="twitter:title" content="PGPulse Case Study — AI-Powered Management System"/>
 <meta name="twitter:description" content="Read how PGPulse automates PG operations with React, Django, InsightFace, and Scikit-Learn."/>
-<meta name="twitter:image" content="https://www.va7.dev/static/pgpulse-logo.png"/>
+<meta name="twitter:image" content="https://www.va7.dev/static/project%20images/pgpulse/1.webp"/>
 {% endblock %}
 
 {% block project_image %}{{ url_for('static', filename='pgpulse-logo.png') }}{% endblock %}
-{% block project_title_alt %}PGPulse Dashboard Mockup{% endblock %}
+{% block project_title_alt %}PGPulse Logo{% endblock %}
+{% block project_action_url %}https://pgpulse.va7.dev{% endblock %}
+{% block project_action_text %}Visit PGPulse{% endblock %}
+{% block project_role %}Solo Developer{% endblock %}
+{% block project_timeline %}5 Weeks{% endblock %}
+{% block project_stat_value %}Live{% endblock %}
+
+{% block project_screenshots %}
+<div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/pgpulse/1.webp') }}" alt="PGPulse Dashboard Overview" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/pgpulse/2.webp') }}" alt="PGPulse Screen 1" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/pgpulse/3.webp') }}" alt="PGPulse Screen 2" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/pgpulse/4.webp') }}" alt="PGPulse Screen 3" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project images/pgpulse/5.webp') }}" alt="PGPulse Screen 4" class="w-full h-full object-cover object-top"/>
+</div>
+{% endblock %}
+
+{% block project_tags %}
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Django</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">React 19</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">PostgreSQL</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Redis</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">InsightFace</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Scikit-Learn</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Docker</span>
+{% endblock %}
 {% block project_tag %}Management System / AI{% endblock %}
 {% block project_title %}PGPulse{% endblock %}
 {% block project_subtitle %}An advanced, multi-tenant PG Management System designed to automate day-to-day operations with seamless AI integration for face-recognition attendance and meal predictions.{% endblock %}
 
 {% block project_content %}
+
 <h2 class="font-heading text-2xl font-bold text-white mb-6">The Challenge</h2>
 <p class="text-lg leading-relaxed mb-8">
   Managing multiple Paying Guest (PG) facilities is a logistical nightmare involving manual attendance tracking, disjointed billing, and massive food wastage due to inaccurate meal planning. Existing software lacked advanced automation, multi-tenant support for a single owner, and intelligent forecasting.
@@ -140,16 +174,6 @@
     </div>
 
   </div>
-</div>
-
-<div class="flex flex-wrap gap-3 mb-12">
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Django</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">React 19</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">PostgreSQL</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Redis</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">InsightFace</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Scikit-Learn</span>
-  <span class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-sm font-medium text-zinc-300">Docker</span>
 </div>
 
 <div class="h-px w-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent my-16"></div>
