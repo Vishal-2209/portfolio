@@ -1,3 +1,11 @@
 .venv/
 .env
 __pycache__/
+
+# Original large images (optimized WebP versions are tracked)
+static/project images/*.png
+static/certificates/*.jpg
+static/certificates/*.png
+static/blog thumbnails/*.png
+static/company logos/*.png
+static/company logos/*.webp

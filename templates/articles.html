@@ -40,7 +40,7 @@
 {% endblock %}
 
 {% block navigation %}
-<nav class="fixed top-0 inset-x-0 z-50 bg-[#0a0a0b]/75 backdrop-blur-xl border-b border-white/[0.04]">
+<nav class="fixed top-0 inset-x-0 z-50 bg-[#111113]/75 backdrop-blur-xl border-b border-white/[0.04]">
   <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
     <a href="{{ url_for('homepage') }}" class="font-heading font-semibold text-lg tracking-tight text-white">Vishal Aidasani</a>
     <div class="hidden sm:flex gap-8 text-sm font-medium">
@@ -59,7 +59,7 @@
   </div>
 </nav>
 
-<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#0a0a0b] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#111113] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
   <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-zinc-400 hover:text-white transition-colors">
     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
   </button>
@@ -89,9 +89,9 @@
   <section class="grid grid-cols-1 gap-6">
 
     <a href="{{ url_for('article_spotify') }}" class="reveal project-card group overflow-hidden">
-      <div class="relative w-full aspect-[21/9] bg-[#0a0a0b] overflow-hidden border-b border-white/[0.04]">
-        <img src="https://miro.medium.com/v2/resize:fill:1200:450/0*WRfofGXAGcYwVEz3" alt="Spotify: From Piracy to Platform - Featured Image" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" onerror="this.parentElement.style.display='none'"/>
-        <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0e] via-transparent to-transparent pointer-events-none"></div>
+      <div class="relative w-full aspect-[21/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+        <img src="{{ url_for('static', filename='blog thumbnails/1 - spotify-thumb.webp') }}" alt="Spotify: From Piracy to Platform - Featured Image" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" onerror="this.parentElement.style.display='none'"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f] via-transparent to-transparent pointer-events-none"></div>
       </div>
       <div class="p-7 flex flex-col justify-between flex-1">
         <div class="flex items-center gap-2 mb-4">

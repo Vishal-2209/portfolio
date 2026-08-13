@@ -62,7 +62,7 @@
 {% endblock %}
 
 {% block navigation %}
-<nav class="fixed top-0 inset-x-0 z-50 bg-[#0a0a0b]/75 backdrop-blur-xl border-b border-white/[0.04]">
+<nav class="fixed top-0 inset-x-0 z-50 bg-[#111113]/75 backdrop-blur-xl border-b border-white/[0.04]">
   <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
     <a href="{{ url_for('homepage') }}" class="font-heading font-semibold text-lg tracking-tight text-white">Vishal Aidasani</a>
     <div class="hidden sm:flex gap-8 text-sm font-medium">
@@ -79,7 +79,7 @@
     </button>
   </div>
 </nav>
-<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#0a0a0b] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#111113] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
   <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-zinc-400 hover:text-white transition-colors">
     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
   </button>
@@ -135,7 +135,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Neither side would budge. The industry tightened its grip. The people found The Pirate Bay. Then in 2006, two guys from Sweden said: "What if there's a third option?"</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*tAQIwevCtFgPAqUC" alt="Spotify Early Days" class="w-full rounded-2xl border border-white/[0.06] mb-8 outline outline-2 outline-white/20 outline-offset-4 bg-[#ffffff] p-2"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*tAQIwevCtFgPAqUC" alt="Spotify Early Days" class="w-full rounded-lg border border-white/[0.06] mb-8 outline outline-2 outline-white/20 outline-offset-4 bg-[#ffffff] p-2"/>
 
     <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The System Was Broken. The Industry Didn't Care.</h2>
 
@@ -151,7 +151,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Then Daniel Ek and Martin Lorentzon decided the industry was wrong. These two guys from Sweden looked at the chaos and saw something nobody else could: the industry wasn't losing to criminals. It was losing to its own stupidity.</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*dU_X8YK-7gEjbHl8.png" alt="Daniel Ek and Martin Lorentzon" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*dU_X8YK-7gEjbHl8.png" alt="Daniel Ek and Martin Lorentzon" class="w-full rounded-lg border border-white/[0.06] mb-8"/>
 
     <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Crazy Idea That Everyone Said Would Fail</h2>
 
@@ -159,7 +159,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Think about this from the industry's perspective: You just spent five years suing file-sharers into oblivion. You've built your entire future around protecting scarcity and controlling distribution. You make billions from charging $10 per album. And now some kid from Sweden wants to give music away and you're supposed to trust him? The traditional music business model was built on one principle: Make music rare. Make people pay to access it. Spotify's model was the inverse: Make music infinite. Make it so cheap that piracy becomes pointless. Make so much volume that the per-unit price doesn't matter.</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*WRfofGXAGcYwVEz3" alt="Spotify Business Model" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*WRfofGXAGcYwVEz3" alt="Spotify Business Model" class="w-full rounded-lg border border-white/[0.06] mb-8"/>
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">It was insane. It was also brilliant. But here's the thing: Ek and Lorentzon weren't guessing. They understood what the industry's own data screamed at them, people weren't stealing music because they were criminals. They were stealing because the industry made it impossible to legally get what they wanted. The data showed it. The piracy numbers proved it. The industry just didn't want to admit it.</p>
 
@@ -167,7 +167,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's where Spotify separated itself from every competitor that came after: They didn't just build an app. They built a revolution. In 2006, streaming music was a joke. YouTube was three years old and could barely handle video. Bandwidth was expensive. Phone networks were slow. The idea of streaming CD-quality music to millions of simultaneous users seemed mathematically impossible. Everyone in the industry said the same thing: "Wait for technology to get better. Then we'll stream music." Spotify said something different: "We're not waiting. We're building it now. Our engineers will fix what technology can't."</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*JqUITt-58nTxZGHg" alt="Spotify Technology" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*JqUITt-58nTxZGHg" alt="Spotify Technology" class="w-full rounded-lg border border-white/[0.06] mb-8"/>
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">They invented everything from scratch. Custom streaming protocols meant Spotify's engineers didn't use standard HTTP like YouTube. Instead, they built proprietary protocols that could deliver high-quality audio with a fraction of the bandwidth. They didn't accept existing limitations, they rewrote the rules. And here's the kicker: they used the same P2P technology that powered The Pirate Bay. But instead of distributing pirated content, they used it to distribute licensed music. Users downloaded from each other instead of from central servers. The system got faster the more people used it. It was elegant. It was ruthless. It was genius.</p>
 
@@ -179,7 +179,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The premium tier was $10/month. Ad-free. High quality. Offline downloads. No shuffle bullshit. It was expensive enough to generate real revenue per user. Cheap enough that people didn't feel robbed. And most importantly, it was cheaper than a single album on iTunes. Here's the psychological bomb they dropped: "Your entire music library, forever, for the price of one album per month." It was genius. But the real genius? They didn't hide how they distributed money. 70% of subscription revenue went to record labels. Direct payouts to artists per stream. No black box math. No hidden algorithms. They walked into the music industry and said: "We're not going to cheat you. We're going to make you richer." The labels said: "Sure, fine. Whatever." Then Spotify made them billions and their skepticism evaporated.</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*ceEji3qyccltyrdn" alt="Spotify Revenue Model" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*ceEji3qyccltyrdn" alt="Spotify Revenue Model" class="w-full rounded-lg border border-white/[0.06] mb-8"/>
 
     <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The War Wasn't Over. It Just Changed Fronts.</h2>
 
@@ -187,7 +187,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">But then the artists started screaming.</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Y__ATnacjkz_Au1C.jpg" alt="Artist vs Spotify" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/0*Y__ATnacjkz_Au1C.jpg" alt="Artist vs Spotify" class="w-full rounded-lg border border-white/[0.06] mb-8"/>
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">"You're paying us fractions of pennies per stream. A million streams earns me $3,000. A million downloads on iTunes earned me $300,000." They had a point. And Spotify couldn't lie about it. The conversation got uncomfortable. Taylor Swift pulled her music. Thom Yorke called it exploitation. Artists organized boycotts. The pain was real and justified.</p>
 
@@ -199,7 +199,7 @@
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The numbers tell the story. Over 600 million users. Not subscribers, users. Hundreds of millions of people wake up and open Spotify first. Tens of billions in annual revenue. Artists are making more from Spotify than they ever made from iTunes piracy combined. The music industry, which was hemorrhaging in 2000-2010, is now growing again.</p>
 
-    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*Iw_6Tj53AZrQf5-y8sdUPA.png" alt="Spotify Growth" class="w-full rounded-2xl border border-white/[0.06] mb-8"/>
+    <img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*Iw_6Tj53AZrQf5-y8sdUPA.png" alt="Spotify Growth" class="w-full rounded-lg border border-white/[0.06] mb-8"/>
 
     <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The mind-blowing part? None of this was inevitable. Apple had more money than Spotify. Apple had iTunes. Apple had Steve Jobs' reality distortion field. Yet iTunes Music went nowhere. Apple tried to compete by buying Beats and making Apple Music, and it's now a forgotten option in most people's phones. YouTube had more users. Amazon had more infrastructure. Google had more data. Microsoft had cloud resources. Yet Spotify won.</p>
 
