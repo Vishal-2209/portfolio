@@ -55,6 +55,7 @@ def homepage():
     return render_template('index.html')
 
 @app.route('/socials')
+@app.route('/links')
 def links():
     return render_template('links.html')
 
