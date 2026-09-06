@@ -14,9 +14,17 @@
   <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    try {
+      if (localStorage.getItem('va7_has_visited')) {
+        document.documentElement.classList.add('has-visited');
+      }
+    } catch (e) {}
+  </script>
 
   {% block extra_head_scripts %}
   {% endblock %}
@@ -279,10 +287,171 @@
     @media (prefers-reduced-motion: reduce) {
       #dock, .dock-item { transition: none; }
       .dock-item:hover { transform: none; }
+      .iphone-setup-overlay { display: none !important; }
+    }
+
+    /* Authentic iPhone Setup Screen */
+    html.has-visited #iphone-setup-overlay {
+      display: none !important;
+    }
+    .iphone-setup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.4s ease;
+      will-change: transform;
+    }
+    .iphone-setup-overlay.slide-unlock {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+
+    .iphone-greeting-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* SVG Hello Cursive Path */
+    .iphone-hello-svg {
+      width: min(88vw, 440px);
+      height: auto;
+      overflow: visible;
+      position: absolute;
+      opacity: 1;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .iphone-hello-path {
+      stroke: #ffffff;
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 2200;
+      stroke-dashoffset: 2200;
+      animation: iphoneDrawHello 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    /* Multilingual Text Fade in/out */
+    .iphone-lang-text {
+      position: absolute;
+      font-family: -apple-system, BlinkMacSystemFont, 'Outfit', 'Inter', sans-serif;
+      font-size: clamp(52px, 12vw, 76px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      opacity: 0;
+      transform: scale(0.96) translateY(4px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .iphone-lang-text.active {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* iPhone Bottom Home Bar & Swipe Indicator */
+    .iphone-bottom-nav {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: iphoneFadeIn 0.8s ease forwards 1.2s;
+    }
+    .iphone-swipe-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0.25) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: iphoneShimmer 2.4s ease-in-out infinite;
+    }
+    .iphone-home-bar {
+      width: 134px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 100px;
+      animation: iphoneBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes iphoneDrawHello {
+      0% { stroke-dashoffset: 2200; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes iphoneShimmer {
+      0% { background-position: 150% 0; }
+      100% { background-position: -150% 0; }
+    }
+    @keyframes iphoneBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    @keyframes iphoneFadeIn {
+      to { opacity: 1; }
     }
   </style>
 </head>
 <body class="bg-[#111113] text-zinc-400 font-sans antialiased">
+
+  <!-- Authentic iPhone / iPad Setup Welcome Overlay -->
+  <div id="iphone-setup-overlay" class="iphone-setup-overlay" aria-hidden="true">
+    <div class="iphone-greeting-container">
+      <svg id="iphone-hello-svg" class="iphone-hello-svg" viewBox="0 0 620 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path class="iphone-hello-path" d="
+          M 60 150 
+          C 75 145, 95 110, 110 50 
+          C 118 22, 126 14, 134 22 
+          C 142 32, 136 78, 128 152 
+          C 126 168, 130 170, 136 166
+          C 146 128, 168 98, 190 98 
+          C 208 98, 216 114, 214 136 
+          C 212 156, 206 168, 216 168 
+          C 226 168, 244 142, 258 118 
+          C 272 94, 288 94, 286 114 
+          C 282 138, 248 150, 248 160 
+          C 248 166, 262 168, 278 164 
+          C 296 158, 314 126, 330 54 
+          C 336 28, 344 18, 352 24 
+          C 360 32, 352 86, 344 158 
+          C 342 168, 350 168, 360 164 
+          C 378 128, 396 98, 412 54 
+          C 418 28, 426 18, 434 24 
+          C 442 32, 434 86, 426 158 
+          C 424 168, 432 168, 444 164 
+          C 463 152, 480 132, 496 114 
+          C 516 92, 538 84, 554 98 
+          C 570 112, 566 138, 548 154 
+          C 530 168, 504 156, 508 130 
+          C 512 106, 534 94, 558 100 
+          C 578 104, 598 112, 618 112
+        "/>
+      </svg>
+      <div id="iphone-lang-text" class="iphone-lang-text"></div>
+    </div>
+
+    <div class="iphone-bottom-nav">
+      <span class="iphone-swipe-text">Swipe up or click to open</span>
+      <div class="iphone-home-bar"></div>
+    </div>
+  </div>
 
   <div style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.035;mix-blend-mode:overlay">
     <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

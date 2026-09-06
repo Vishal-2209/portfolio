@@ -195,7 +195,107 @@
     dock.classList.remove('dock-visible');
   }
 
+  function initAppleHelloIntro() {
+    var overlay = document.getElementById('iphone-setup-overlay');
+    if (!overlay) return;
+
+    var hasVisited = false;
+    try {
+      hasVisited = !!localStorage.getItem('va7_has_visited');
+    } catch (e) {}
+
+    if (hasVisited || prefersReducedMotion) {
+      overlay.style.display = 'none';
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      return;
+    }
+
+    var helloSvg = document.getElementById('iphone-hello-svg');
+    var langText = document.getElementById('iphone-lang-text');
+    var greetings = ['hola', 'bonjour', 'ciao', 'hallo', 'नमस्ते', 'olá'];
+    var currentGreet = 0;
+    var greetTimer = null;
+    var dismissed = false;
+
+    function unlockScreen() {
+      if (dismissed || !overlay) return;
+      dismissed = true;
+      clearInterval(greetTimer);
+
+      overlay.classList.add('slide-unlock');
+
+      try {
+        localStorage.setItem('va7_has_visited', 'true');
+      } catch (e) {}
+
+      setTimeout(function () {
+        if (overlay && overlay.parentNode) {
+          overlay.parentNode.removeChild(overlay);
+        }
+      }, 700);
+    }
+
+    // Step 1: Show cursive "hello" drawing (2.4s)
+    // Step 2: Cycle multilingual greetings like real iPhone
+    setTimeout(function () {
+      if (dismissed) return;
+      if (helloSvg) {
+        helloSvg.style.opacity = '0';
+        helloSvg.style.transform = 'scale(0.95)';
+      }
+
+      function showNextGreeting() {
+        if (dismissed || !langText) return;
+        langText.classList.remove('active');
+
+        setTimeout(function () {
+          if (dismissed || !langText) return;
+          langText.textContent = greetings[currentGreet];
+          langText.classList.add('active');
+          currentGreet = (currentGreet + 1) % greetings.length;
+        }, 300);
+      }
+
+      showNextGreeting();
+      greetTimer = setInterval(showNextGreeting, 1500);
+
+      // Auto unlock after full intro cycle (4.8s)
+      setTimeout(function () {
+        unlockScreen();
+      }, 3600);
+    }, 2400);
+
+    // Click / Tap to Unlock
+    overlay.addEventListener('click', unlockScreen);
+
+    // Touch Swipe Up to Unlock (real iPhone gesture)
+    var touchStartY = 0;
+    overlay.addEventListener('touchstart', function (e) {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    overlay.addEventListener('touchend', function (e) {
+      var touchEndY = e.changedTouches[0].clientY;
+      if (touchStartY - touchEndY > 40) {
+        unlockScreen();
+      }
+    }, { passive: true });
+
+    // Scroll or Wheel to Unlock
+    overlay.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > 10) {
+        unlockScreen();
+      }
+    }, { passive: true });
+
+    // Any Key to Unlock
+    document.addEventListener('keydown', function () {
+      if (!dismissed) unlockScreen();
+    }, { once: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initAppleHelloIntro();
     initScrollReveal();
     initTypingEffect();
     initNavHighlight();
