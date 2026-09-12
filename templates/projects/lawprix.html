@@ -65,7 +65,7 @@
 
   <div class="p-6 rounded-lg bg-white/[0.02] border border-white/[0.05]">
     <div class="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-400 mb-4">
-      <i class="fa-solid fa-shield-check"></i>
+      <i class="fa-solid fa-user-shield"></i>
     </div>
     <h3 class="font-heading text-lg font-semibold text-white mb-2">Digital Verification System</h3>
     <p class="text-sm text-zinc-500 leading-relaxed">
@@ -98,9 +98,9 @@
   
   <div class="flex flex-col items-center w-full relative z-10">
     
-    <div class="w-full md:w-48 relative group shrink-0">
+    <div class="w-full max-w-[200px] relative group shrink-0">
       <div class="absolute -inset-[1px] bg-gradient-to-b from-[#38bdf8]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
-      <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1">
+      <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1 text-center">
         <div class="w-10 h-10 rounded-full bg-[#38bdf8]/10 flex items-center justify-center text-[#38bdf8] mb-3 border border-[#38bdf8]/20 shadow-[0_0_15px_rgba(56,189,248,0.15)]">
           <i class="fa-solid fa-desktop text-lg"></i>
         </div>
@@ -110,10 +110,10 @@
 
     <div class="w-[2px] h-10 bg-gradient-to-b from-[#38bdf8]/40 to-[#34d399]/60 shrink-0"></div>
 
-    <div class="w-full md:w-48 relative group z-10 shrink-0">
+    <div class="w-full max-w-[200px] relative group z-10 shrink-0">
       <div class="absolute -inset-[1px] bg-gradient-to-b from-[#34d399]/40 to-transparent rounded-lg opacity-100 transition duration-500"></div>
       <div class="absolute -inset-2 bg-[#34d399]/10 rounded-md blur-xl opacity-50"></div>
-      <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-[#34d399]/20 shadow-[0_0_30px_rgba(52,211,153,0.1)] transition-transform duration-300 group-hover:-translate-y-1">
+      <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-[#34d399]/20 shadow-[0_0_30px_rgba(52,211,153,0.1)] transition-transform duration-300 group-hover:-translate-y-1 text-center">
         <div class="w-10 h-10 rounded-full bg-[#34d399]/10 flex items-center justify-center text-[#34d399] mb-3 border border-[#34d399]/30 shadow-[0_0_20px_rgba(52,211,153,0.25)]">
           <i class="fa-solid fa-server text-lg"></i>
         </div>
@@ -123,83 +123,86 @@
 
     <div class="w-[2px] h-8 bg-[#34d399]/40 shrink-0 hidden md:block"></div>
 
-    <div class="relative flex flex-col md:flex-row justify-between w-full max-w-[800px] gap-4 md:gap-4 lg:gap-6 mt-4 md:mt-0">
+    <div class="relative w-full max-w-[820px] mt-4 md:mt-0">
       
-      <div class="hidden md:block absolute top-0 left-[80px] right-[80px] h-[2px] bg-gradient-to-r from-[#a78bfa]/40 via-[#818cf8]/40 to-[#fb923c]/40"></div>
+      <div class="hidden md:block absolute top-0 left-[12.5%] right-[12.5%] h-[2px] bg-gradient-to-r from-[#a78bfa]/40 via-[#818cf8]/40 to-[#fb923c]/40"></div>
 
-      <div class="flex flex-col items-center w-full md:w-40 shrink-0">
-        <div class="w-[2px] h-8 bg-gradient-to-b from-[#34d399]/40 to-[#a78bfa]/40 md:hidden"></div>
-        <div class="w-[2px] h-8 bg-[#a78bfa]/40 hidden md:block"></div>
-        
-        <div class="w-full relative group">
-          <div class="absolute -inset-[1px] bg-gradient-to-b from-[#a78bfa]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
-          <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1">
-            <div class="w-10 h-10 rounded-full bg-[#a78bfa]/10 flex items-center justify-center text-[#a78bfa] mb-3 border border-[#a78bfa]/20 shadow-[0_0_15px_rgba(167,139,250,0.15)]">
-              <i class="fa-solid fa-database text-lg"></i>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-4 w-full">
+
+        <div class="flex flex-col items-center w-full">
+          <div class="w-[2px] h-8 bg-gradient-to-b from-[#34d399]/40 to-[#a78bfa]/40 md:hidden"></div>
+          <div class="w-[2px] h-8 bg-[#a78bfa]/40 hidden md:block"></div>
+          
+          <div class="w-full relative group">
+            <div class="absolute -inset-[1px] bg-gradient-to-b from-[#a78bfa]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            <div class="relative flex flex-col items-center p-4 sm:p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1 text-center">
+              <div class="w-10 h-10 rounded-full bg-[#a78bfa]/10 flex items-center justify-center text-[#a78bfa] mb-3 border border-[#a78bfa]/20 shadow-[0_0_15px_rgba(167,139,250,0.15)]">
+                <i class="fa-solid fa-database text-lg"></i>
+              </div>
+              <span class="font-semibold text-zinc-200 tracking-wide text-sm">Supabase DB</span>
             </div>
-            <span class="font-semibold text-zinc-200 tracking-wide text-sm whitespace-nowrap">Supabase DB</span>
           </div>
         </div>
+
+        <div class="flex flex-col items-center w-full">
+          <div class="w-[2px] h-8 bg-gradient-to-b from-[#a78bfa]/20 to-[#f472b6]/40 md:hidden"></div>
+          <div class="w-[2px] h-8 bg-[#f472b6]/40 hidden md:block"></div>
+          
+          <div class="w-full relative group">
+            <div class="absolute -inset-[1px] bg-gradient-to-b from-[#f472b6]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            <div class="relative flex flex-col items-center p-4 sm:p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1 text-center">
+              <div class="w-10 h-10 rounded-full bg-[#f472b6]/10 flex items-center justify-center text-[#f472b6] mb-3 border border-[#f472b6]/20 shadow-[0_0_15px_rgba(244,114,182,0.15)]">
+                <i class="fa-solid fa-lock text-lg"></i>
+              </div>
+              <span class="font-semibold text-zinc-200 tracking-wide text-sm">JWT Auth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center w-full">
+          <div class="w-[2px] h-8 bg-gradient-to-b from-[#f472b6]/20 to-[#818cf8]/40 md:hidden"></div>
+          <div class="w-[2px] h-8 bg-[#818cf8]/40 hidden md:block"></div>
+          
+          <div class="w-full relative group">
+            <div class="absolute -inset-[1px] bg-gradient-to-b from-[#818cf8]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            <div class="relative flex flex-col items-center p-4 sm:p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1 text-center">
+              <div class="w-10 h-10 rounded-full bg-[#818cf8]/10 flex items-center justify-center text-[#818cf8] mb-3 border border-[#818cf8]/20 shadow-[0_0_15px_rgba(129,140,248,0.15)]">
+                <i class="fa-solid fa-brain text-lg"></i>
+              </div>
+              <span class="font-semibold text-zinc-200 tracking-wide text-sm">ML Pipeline</span>
+            </div>
+          </div>
+
+          <div class="w-[2px] h-6 bg-gradient-to-b from-[#818cf8]/40 to-[#fbbf24]/50 shrink-0"></div>
+
+          <div class="w-full relative group z-10">
+            <div class="absolute -inset-[1px] bg-gradient-to-b from-[#fbbf24]/40 to-transparent rounded-lg opacity-100 transition duration-500"></div>
+            <div class="absolute -inset-2 bg-[#fbbf24]/10 rounded-md blur-xl opacity-30"></div>
+            <div class="relative flex flex-col items-center p-4 sm:p-5 rounded-lg bg-[#0d0d0f] border border-[#fbbf24]/20 shadow-[0_0_30px_rgba(251,191,36,0.1)] transition-transform duration-300 group-hover:-translate-y-1 text-center">
+              <div class="w-10 h-10 rounded-full bg-[#fbbf24]/10 flex items-center justify-center text-[#fbbf24] mb-3 border border-[#fbbf24]/30 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
+                <i class="fa-solid fa-network-wired text-lg"></i>
+              </div>
+              <span class="font-semibold text-white tracking-wide text-sm">Case Router</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center w-full">
+          <div class="w-[2px] h-8 bg-gradient-to-b from-[#fbbf24]/20 to-[#fb923c]/40 md:hidden"></div>
+          <div class="w-[2px] h-8 bg-[#fb923c]/40 hidden md:block"></div>
+          
+          <div class="w-full relative group">
+            <div class="absolute -inset-[1px] bg-gradient-to-b from-[#fb923c]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
+            <div class="relative flex flex-col items-center p-4 sm:p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1 text-center">
+              <div class="w-10 h-10 rounded-full bg-[#fb923c]/10 flex items-center justify-center text-[#fb923c] mb-3 border border-[#fb923c]/20 shadow-[0_0_15px_rgba(251,146,60,0.15)]">
+                <i class="fa-solid fa-robot text-lg"></i>
+              </div>
+              <span class="font-semibold text-zinc-200 tracking-wide text-sm whitespace-nowrap">OpenRouter LLM</span>
+            </div>
+          </div>
+        </div>
+
       </div>
-
-      <div class="flex flex-col items-center w-full md:w-40 shrink-0">
-        <div class="w-[2px] h-8 bg-gradient-to-b from-[#a78bfa]/20 to-[#f472b6]/40 md:hidden"></div>
-        <div class="w-[2px] h-8 bg-[#f472b6]/40 hidden md:block"></div>
-        
-        <div class="w-full relative group">
-          <div class="absolute -inset-[1px] bg-gradient-to-b from-[#f472b6]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
-          <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1">
-            <div class="w-10 h-10 rounded-full bg-[#f472b6]/10 flex items-center justify-center text-[#f472b6] mb-3 border border-[#f472b6]/20 shadow-[0_0_15px_rgba(244,114,182,0.15)]">
-              <i class="fa-solid fa-lock text-lg"></i>
-            </div>
-            <span class="font-semibold text-zinc-200 tracking-wide text-sm whitespace-nowrap">JWT Auth</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-col items-center w-full md:w-40 shrink-0">
-        <div class="w-[2px] h-8 bg-gradient-to-b from-[#f472b6]/20 to-[#818cf8]/40 md:hidden"></div>
-        <div class="w-[2px] h-8 bg-[#818cf8]/40 hidden md:block"></div>
-        
-        <div class="w-full relative group">
-          <div class="absolute -inset-[1px] bg-gradient-to-b from-[#818cf8]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
-          <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1">
-            <div class="w-10 h-10 rounded-full bg-[#818cf8]/10 flex items-center justify-center text-[#818cf8] mb-3 border border-[#818cf8]/20 shadow-[0_0_15px_rgba(129,140,248,0.15)]">
-              <i class="fa-solid fa-brain text-lg"></i>
-            </div>
-            <span class="font-semibold text-zinc-200 tracking-wide text-sm whitespace-nowrap">ML Pipeline</span>
-          </div>
-        </div>
-
-        <div class="w-[2px] h-8 bg-gradient-to-b from-[#818cf8]/40 to-[#fbbf24]/50 shrink-0"></div>
-
-        <div class="w-full relative group z-10">
-          <div class="absolute -inset-[1px] bg-gradient-to-b from-[#fbbf24]/40 to-transparent rounded-lg opacity-100 transition duration-500"></div>
-          <div class="absolute -inset-2 bg-[#fbbf24]/10 rounded-md blur-xl opacity-30"></div>
-          <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-[#fbbf24]/20 shadow-[0_0_30px_rgba(251,191,36,0.1)] transition-transform duration-300 group-hover:-translate-y-1">
-            <div class="w-10 h-10 rounded-full bg-[#fbbf24]/10 flex items-center justify-center text-[#fbbf24] mb-3 border border-[#fbbf24]/30 shadow-[0_0_20px_rgba(251,191,36,0.25)]">
-              <i class="fa-solid fa-network-wired text-lg"></i>
-            </div>
-            <span class="font-semibold text-white tracking-wide text-sm whitespace-nowrap">Case Router</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-col items-center w-full md:w-40 shrink-0">
-        <div class="w-[2px] h-8 bg-gradient-to-b from-[#fbbf24]/20 to-[#fb923c]/40 md:hidden"></div>
-        <div class="w-[2px] h-8 bg-[#fb923c]/40 hidden md:block"></div>
-        
-        <div class="w-full relative group">
-          <div class="absolute -inset-[1px] bg-gradient-to-b from-[#fb923c]/30 to-transparent rounded-lg opacity-0 group-hover:opacity-100 transition duration-500"></div>
-          <div class="relative flex flex-col items-center p-5 rounded-lg bg-[#0d0d0f] border border-white/5 shadow-2xl transition-transform duration-300 group-hover:-translate-y-1">
-            <div class="w-10 h-10 rounded-full bg-[#fb923c]/10 flex items-center justify-center text-[#fb923c] mb-3 border border-[#fb923c]/20 shadow-[0_0_15px_rgba(251,146,60,0.15)]">
-              <i class="fa-solid fa-robot text-lg"></i>
-            </div>
-            <span class="font-semibold text-zinc-200 tracking-wide text-sm whitespace-nowrap">OpenRouter LLM</span>
-          </div>
-        </div>
-      </div>
-
     </div>
 
   </div>

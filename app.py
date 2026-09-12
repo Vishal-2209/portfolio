@@ -1,53 +1,7 @@
-import os
-import time
-import requests
-from flask import Flask, render_template, send_from_directory, redirect, jsonify, request
+from flask import Flask, render_template, send_from_directory, redirect
 
 app = Flask(__name__)
 
-# --- Google Drive API Config ---
-DRIVE_API_KEY = os.environ.get("GOOGLE_DRIVE_API_KEY", "")
-DRIVE_FOLDER_ID = os.environ.get("NEXUS_DRIVE_FOLDER_ID", "")
-DRIVE_API_URL = "https://www.googleapis.com/drive/v3/files"
-
-# --- Cache ---
-_cache = {"data": None, "timestamp": 0}
-CACHE_TTL = 300  # 5 minutes
-
-
-def fetch_drive_files(folder_id, api_key):
-    """Fetch file metadata from a public Google Drive folder."""
-    params = {
-        "q": f"'{folder_id}' in parents and trashed = false",
-        "key": api_key,
-        "fields": "files(id, name, mimeType, size, thumbnailLink, webContentLink, modifiedTime, iconLink)",
-        "orderBy": "name",
-        "pageSize": "1000",
-    }
-    resp = requests.get(DRIVE_API_URL, params=params, timeout=10)
-    resp.raise_for_status()
-    return resp.json().get("files", [])
-
-
-def get_cached_files():
-    """Return cached Drive files, refreshing if stale."""
-    now = time.time()
-    if _cache["data"] is not None and (now - _cache["timestamp"]) < CACHE_TTL:
-        return _cache["data"]
-
-    if not DRIVE_API_KEY or not DRIVE_FOLDER_ID:
-        return []
-
-    try:
-        files = fetch_drive_files(DRIVE_FOLDER_ID, DRIVE_API_KEY)
-        _cache["data"] = files
-        _cache["timestamp"] = now
-        return files
-    except Exception:
-        # Serve stale cache on failure
-        if _cache["data"] is not None:
-            return _cache["data"]
-        return []
 
 @app.route('/')
 @app.route('/home')
@@ -67,18 +21,10 @@ def lawprix():
 def nexus():
     return render_template('projects/nexus.html')
 
-
-@app.route('/api/nexus/files')
-def nexus_files():
-    search = request.args.get("q", "").lower()
-    files = get_cached_files()
-    if search:
-        files = [f for f in files if search in f.get("name", "").lower()]
-    return jsonify({"files": files, "cached": (time.time() - _cache["timestamp"]) < CACHE_TTL})
-
 @app.route('/projects/pgpulse')
 def pgpulse():
     return render_template('projects/pgpulse.html')
+
 
 @app.route('/articles')
 def articles():
@@ -123,6 +69,7 @@ def redirect_leetcode():
 
 @app.route('/insta')
 @app.route('/ig')
+@app.route('/in')
 def redirect_instagram():
     return redirect("https://instagram.com/vishal.aidasani_")
 
@@ -132,10 +79,12 @@ def redirect_x():
     return redirect("https://x.com/Vi27888Vishal")
 
 @app.route('/medium')
+@app.route('/med')
 def redirect_medium():
     return redirect("https://vishalaidasani.medium.com/")
 
 @app.route('/wa')
+@app.route('/wh')
 @app.route('/whatsapp')
 def redirect_whatsapp():
     return redirect("https://wa.me/918000516769")
