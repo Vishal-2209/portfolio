@@ -10,6 +10,8 @@ AI is having a moment that just will not end. Every week it gets louder. Part of
 
 Quick, honest note before we start. The title here is a bit of a stretch: I haven't shipped agentic AI into a live product with real users yet. What follows is real hands-on time, not a production war story. Call this Agentix in the real world of actually learning it, not deploying it at scale. Fair enough? Let's get into it.
 
+![Agentix in the Real World](assets/thumbnail.png)
+
 ## AI Didn't Start as AI
 
 Nobody wakes up one day and builds a large language model. The real starting point is machine learning, and machine learning's history is a lot less dramatic than the headlines make it sound. Inside ML there are dozens of ways to build small, focused models: something that predicts a number, something that sorts an email into spam or not spam. Toy problems, almost. But that's exactly where the real lesson lives.
