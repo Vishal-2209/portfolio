@@ -531,7 +531,26 @@
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <a href="{{ url_for('article_spotify') }}" class="reveal project-card group">
+      <a href="{{ url_for('article_agentix') }}" class="reveal project-card group">
+        <div class="relative w-full aspect-[16/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+          <img src="{{ url_for('static', filename='blog_thumbnails/2-agentix-thumb.png') }}" alt="Agentix in the Real World" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f]/60 to-transparent pointer-events-none"></div>
+        </div>
+        <div class="p-7 flex flex-col justify-between flex-1">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Agentic AI</span>
+            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Machine Learning</span>
+          </div>
+          <h3 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors mb-3">Agentix in the Real World</h3>
+          <p class="text-sm text-zinc-500 leading-relaxed line-clamp-3 mb-5">A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, LangChain orchestration, and CrewAI workflows.</p>
+          <div class="flex items-center gap-2 mt-auto text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">
+            Read article
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a href="{{ url_for('article_spotify') }}" class="reveal project-card group" data-delay="100">
         <div class="relative w-full aspect-[16/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
           <img src="{{ url_for('static', filename='blog_thumbnails/1-spotify-thumb.webp') }}" alt="Spotify: From Piracy to Platform" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy"/>
           <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f]/60 to-transparent pointer-events-none"></div>

@@ -35,6 +35,11 @@ def articles():
 def article_spotify():
     return render_template('articles/spotify.html')
 
+@app.route('/articles/2')
+@app.route('/articles/agentix-in-the-real-world')
+def article_agentix():
+    return render_template('articles/agentix.html')
+
 @app.route('/manifest.json')
 def manifest():
     return send_from_directory('static', 'manifest.json')

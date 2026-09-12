@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <filter id="shadow3" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- User Query -->
+  <rect x="20" y="30" width="130" height="55" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="85" y="55" text-anchor="middle" font-weight="600" font-size="12" fill="#92400E">User Query</text>
+  <text x="85" y="72" text-anchor="middle" font-size="10" fill="#92400E">"What is RAG?"</text>
+
+  <!-- Arrow down to embed -->
+  <line x1="85" y1="85" x2="85" y2="115" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+  <!-- Embed Query -->
+  <rect x="20" y="120" width="130" height="50" rx="8" fill="#FDF4FF" stroke="#A855F7" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="85" y="150" text-anchor="middle" font-weight="600" font-size="12" fill="#7E22CE">Embed Query</text>
+
+  <!-- Arrow to similarity search -->
+  <line x1="150" y1="145" x2="240" y2="145" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+  <!-- Similarity Search (diamond) -->
+  <polygon points="310,100 380,145 310,190 240,145" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="310" y="142" text-anchor="middle" font-weight="600" font-size="11" fill="#065F46">Similarity</text>
+  <text x="310" y="156" text-anchor="middle" font-weight="600" font-size="11" fill="#065F46">Search</text>
+
+  <!-- Vector Store feeding into search -->
+  <rect x="240" y="215" width="140" height="45" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="310" y="243" text-anchor="middle" font-weight="600" font-size="12" fill="#334155">Vector Store</text>
+  <line x1="310" y1="215" x2="310" y2="190" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+  <!-- Arrow to Top-K -->
+  <line x1="380" y1="145" x2="440" y2="145" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+  <!-- Top-K Chunks -->
+  <rect x="445" y="120" width="110" height="50" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="500" y="150" text-anchor="middle" font-weight="600" font-size="12" fill="#1E40AF">Top-K Chunks</text>
+
+  <!-- Arrow to augmented prompt -->
+  <line x1="555" y1="145" x2="610" y2="145" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+  <!-- Augmented Prompt -->
+  <rect x="615" y="100" width="150" height="90" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="690" y="130" text-anchor="middle" font-weight="600" font-size="12" fill="#C2410C">Augmented</text>
+  <text x="690" y="148" text-anchor="middle" font-weight="600" font-size="12" fill="#C2410C">Prompt</text>
+  <text x="690" y="168" text-anchor="middle" font-size="10" fill="#C2410C">Query + Context</text>
+
+  <!-- Arrow from query to augmented prompt (bypass) -->
+  <path d="M 85 57 L 85 30 L 690 30 L 690 100" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="390" y="22" text-anchor="middle" font-size="9" fill="#94A3B8">original query passes through</text>
+
+  <!-- Arrow down to LLM -->
+  <line x1="690" y1="190" x2="690" y2="225" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+  <!-- LLM -->
+  <rect x="635" y="230" width="110" height="40" rx="8" fill="#1E293B" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow3)"/>
+  <text x="690" y="255" text-anchor="middle" font-weight="600" font-size="12" fill="#FFFFFF">LLM</text>
+
+  <!-- Label -->
+  <text x="400" y="275" text-anchor="middle" font-size="11" fill="#64748B" font-style="italic">Runs every time someone asks a question</text>
+</svg>

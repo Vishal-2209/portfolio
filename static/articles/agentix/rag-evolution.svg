@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 160" font-family="Inter, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow4" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <filter id="shadow4" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Naive RAG -->
+  <rect x="10" y="40" width="140" height="80" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow4)"/>
+  <text x="80" y="68" text-anchor="middle" font-weight="700" font-size="12" fill="#334155">Naive RAG</text>
+  <text x="80" y="86" text-anchor="middle" font-size="10" fill="#64748B">Retrieve then</text>
+  <text x="80" y="100" text-anchor="middle" font-size="10" fill="#64748B">generate</text>
+
+  <!-- Arrow -->
+  <line x1="150" y1="80" x2="195" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+  <!-- Advanced RAG -->
+  <rect x="200" y="40" width="150" height="80" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow4)"/>
+  <text x="275" y="68" text-anchor="middle" font-weight="700" font-size="12" fill="#1E40AF">Advanced RAG</text>
+  <text x="275" y="86" text-anchor="middle" font-size="10" fill="#64748B">Query rewriting +</text>
+  <text x="275" y="100" text-anchor="middle" font-size="10" fill="#64748B">reranking</text>
+
+  <!-- Arrow -->
+  <line x1="350" y1="80" x2="395" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+  <!-- Modular RAG -->
+  <rect x="400" y="40" width="140" height="80" rx="8" fill="#FDF4FF" stroke="#A855F7" stroke-width="1.5" filter="url(#shadow4)"/>
+  <text x="470" y="68" text-anchor="middle" font-weight="700" font-size="12" fill="#7E22CE">Modular RAG</text>
+  <text x="470" y="86" text-anchor="middle" font-size="10" fill="#64748B">Swappable</text>
+  <text x="470" y="100" text-anchor="middle" font-size="10" fill="#64748B">components</text>
+
+  <!-- Arrow -->
+  <line x1="540" y1="80" x2="585" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+  <!-- Corrective / Self-RAG -->
+  <rect x="590" y="40" width="150" height="80" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow4)"/>
+  <text x="665" y="65" text-anchor="middle" font-weight="700" font-size="11" fill="#92400E">Corrective /</text>
+  <text x="665" y="80" text-anchor="middle" font-weight="700" font-size="11" fill="#92400E">Self-RAG</text>
+  <text x="665" y="98" text-anchor="middle" font-size="10" fill="#64748B">Grades its own</text>
+  <text x="665" y="112" text-anchor="middle" font-size="10" fill="#64748B">retrieval</text>
+
+  <!-- Arrow -->
+  <line x1="740" y1="80" x2="780" y2="80" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow4)"/>
+
+  <!-- Agentic RAG -->
+  <rect x="785" y="35" width="105" height="90" rx="10" fill="#1E293B" stroke="#1E293B" stroke-width="1.5" filter="url(#shadow4)"/>
+  <text x="837" y="65" text-anchor="middle" font-weight="700" font-size="12" fill="#FFFFFF">Agentic</text>
+  <text x="837" y="82" text-anchor="middle" font-weight="700" font-size="12" fill="#FFFFFF">RAG</text>
+  <text x="837" y="100" text-anchor="middle" font-size="9" fill="#94A3B8">Plans, tools,</text>
+  <text x="837" y="113" text-anchor="middle" font-size="9" fill="#94A3B8">iterates</text>
+
+  <!-- Label -->
+  <text x="450" y="148" text-anchor="middle" font-size="11" fill="#64748B" font-style="italic">The field moved fast from naive to agentic</text>
+</svg>

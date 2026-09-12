@@ -1,0 +1,376 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Agentix in the Real World | Vishal Aidasani</title>
+<meta name="description" content="A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, LangChain orchestration, and CrewAI workflows."/>
+<meta name="keywords" content="agentic ai, machine learning, rag pipelines, openai sdk, function calling, tool calling, langchain, langgraph, crewai, ai agents, software architecture, vishal aidasani, va7"/>
+<link rel="canonical" href="https://www.va7.dev/articles/agentix-in-the-real-world"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.va7.dev/articles/agentix-in-the-real-world"/>
+<meta property="og:title" content="Agentix in the Real World"/>
+<meta property="og:description" content="A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, and multi-agent orchestration."/>
+<meta property="og:image" content="https://www.va7.dev/static/blog_thumbnails/2-agentix-thumb.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:site_name" content="Vishal Aidasani Portfolio"/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="article:published_time" content="2026-09-12T08:00:00+00:00"/>
+<meta property="article:modified_time" content="2026-09-12T08:00:00+00:00"/>
+<meta property="article:author" content="Vishal Aidasani"/>
+<meta property="article:tag" content="Agentic AI"/>
+<meta property="article:tag" content="Machine Learning"/>
+<meta property="article:tag" content="RAG"/>
+<meta property="article:tag" content="Architecture"/>
+<meta property="article:tag" content="LangChain"/>
+<meta property="article:tag" content="CrewAI"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://www.va7.dev/articles/agentix-in-the-real-world"/>
+<meta name="twitter:title" content="Agentix in the Real World"/>
+<meta name="twitter:description" content="A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, and multi-agent orchestration."/>
+<meta name="twitter:image" content="https://www.va7.dev/static/blog_thumbnails/2-agentix-thumb.png"/>
+<meta name="twitter:creator" content="@vishal_aidasani"/>
+<meta name="theme-color" content="#120027ff"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.va7.dev/articles/agentix-in-the-real-world"
+  },
+  "headline": "Agentix in the Real World",
+  "description": "A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, LangChain orchestration, and CrewAI workflows.",
+  "image": "https://www.va7.dev/static/blog_thumbnails/2-agentix-thumb.png",
+  "author": {
+    "@type": "Person",
+    "name": "Vishal Aidasani",
+    "url": "https://www.va7.dev"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Vishal Aidasani",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.va7.dev/static/image.png"
+    }
+  },
+  "datePublished": "2026-09-12T08:00:00+00:00",
+  "dateModified": "2026-09-12T08:00:00+00:00"
+}
+</script>
+{% endblock %}
+
+{% block navigation %}
+<nav class="fixed top-0 inset-x-0 z-50 bg-[#111113]/75 backdrop-blur-xl border-b border-white/[0.04]">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="{{ url_for('homepage') }}" class="font-heading font-semibold text-lg tracking-tight text-white">Vishal Aidasani</a>
+    <div class="hidden sm:flex gap-8 text-sm font-medium">
+      <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors">About</a>
+      <a href="{{ url_for('homepage') }}#projects" class="hover:text-white transition-colors">Projects</a>
+      <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors">Experience</a>
+      <a href="{{ url_for('articles') }}" class="text-white nav-active">Articles</a>
+      <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors">Stack</a>
+      <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors">Contact</a>
+      <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-4 py-1.5 -my-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors ml-2">Resume</a>
+    </div>
+    <button id="mobile-menu-btn" class="sm:hidden p-2 -mr-2 text-zinc-400 hover:text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    </button>
+  </div>
+</nav>
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#111113] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
+  <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-zinc-400 hover:text-white transition-colors">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  </button>
+  <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors mobile-link">About</a>
+  <a href="{{ url_for('homepage') }}#projects" class="hover:text-white transition-colors mobile-link">Projects</a>
+  <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors mobile-link">Experience</a>
+  <a href="{{ url_for('articles') }}" class="text-white mobile-link">Articles</a>
+  <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors mobile-link">Stack</a>
+  <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors mobile-link">Contact</a>
+  <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-8 py-3 rounded-full border border-white/20 hover:bg-white/10 transition-colors mt-4">Resume</a>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<main class="max-w-3xl mx-auto px-6 pt-32 pb-20">
+
+  <header class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <a href="{{ url_for('articles') }}" class="text-xs font-medium text-zinc-600 hover:text-zinc-400 transition-colors">&larr; Articles</a>
+      <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+      <span class="text-xs text-zinc-600">Sep 12, 2026</span>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Agentic AI</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Machine Learning</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Architecture</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">RAG</span>
+    </div>
+
+    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">Agentix in the Real World</h1>
+
+    <p class="text-lg text-zinc-400 leading-relaxed mb-8">AI is having a moment that just will not end. Every week it gets louder. Part of the world is folding AI into everything it does without a second thought. Another part is convinced this is the beginning of the end for humanity as we know it. And if you look closely, there's a third camp too, quietly saying AI is mostly hot air once you get past the demos. That's a real conversation, and a long one. I'm not going to have it today. I'm not going to tell you AI must be used responsibly, or that it's our greatest weapon, or recycle any of the other lines politicians reach for in their speeches. I've spent the last few months actually sitting with this stuff: building with it, breaking it, reading the parts that never make it onto a landing page. I'd rather just tell you what I found.</p>
+
+    <div class="flex items-center gap-4 pb-8 border-b border-white/[0.04]">
+      <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden">
+        <img src="{{ url_for('static', filename='image.png') }}" alt="Vishal Aidasani" class="w-full h-full object-cover"/>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-white">Vishal Aidasani</p>
+        <p class="text-xs text-zinc-600">10 min read</p>
+      </div>
+      <a href="https://vishalaidasani.medium.com/agentix-in-the-real-world-76350443f009" target="_blank" class="ml-auto text-xs font-medium text-zinc-600 hover:text-zinc-400 transition-colors flex items-center gap-1.5">
+        Read on Medium
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <article class="article-content">
+
+    <!-- ARTICLE CONTENT START -->
+
+    <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-zinc-400 text-sm leading-relaxed mb-8">
+      <span class="text-white font-medium">Quick, honest note before we start.</span> The title here is a bit of a stretch: I haven't shipped agentic AI into a live product with real users yet. What follows is real hands-on time, not a production war story. Call this Agentix in the real world of actually learning it, not deploying it at scale. Fair enough? Let's get into it.
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">AI Didn't Start as AI</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Nobody wakes up one day and builds a large language model. The real starting point is machine learning, and machine learning's history is a lot less dramatic than the headlines make it sound. Inside ML there are dozens of ways to build small, focused models: something that predicts a number, something that sorts an email into spam or not spam. Toy problems, almost. But that's exactly where the real lesson lives.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The lesson is this: not everything is if-else. The moment you train even the tiniest model, you run into bias and variance, two words that sound academic until you've watched a model fail because of them. A model with high bias is too simple. It looks at the data and shrugs, missing the pattern entirely. That's underfitting. A model with high variance goes the other way: it memorizes the training data so well that it starts treating noise as signal, and falls apart the moment it sees anything new. That's overfitting. Somewhere between the two sits the fit you actually want.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/bias-variance-tradeoff.svg') }}" alt="Bias, variance, and the end of if-else thinking" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Take that idea, and everything that comes with it, and scale it up by an almost absurd amount. Add natural language processing so the model can work with words instead of just numbers. Add neural networks so it can learn layered, non-linear patterns instead of a straight line. Add the transformer architecture, the thing that finally let models weigh every word in a sentence against every other word at once, instead of reading one token at a time. Put all three together at scale and you get a large language model.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/ml-to-llm.svg') }}" alt="From machine learning to LLMs — the scaling path" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">I'm deliberately not going deep on what a neural network actually is, or what a transformer is doing under the hood, or how an LLM gets trained. That's a whole article on its own, and I'll write it properly another time. Today isn't about building an LLM. It's about what happens once you have one and you actually try to get it to do something. That's Agentix.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Where It Gets Interesting: Agentic AI</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Agentic AI is the part that actually pulled me in. Not the "chatbot that answers questions" part, the part where a model starts behaving less like an oracle you consult and more like a coworker who can go find things out and act on them.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The first building block most people run into is RAG, retrieval-augmented generation. The name sounds heavier than the idea. An LLM only knows what it was trained on, frozen at some point in the past. RAG is how you hand it fresh, specific, private information at the moment it needs it, without retraining anything. And RAG is really two separate pipelines wearing one name.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">Pipeline 1: Indexing</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">This one happens ahead of time, before anyone ever asks a question. You take your documents, whatever they are: PDFs, internal docs, a knowledge base, and you chunk them into smaller pieces. Each chunk gets run through an embedding model, which turns it into a vector, a long list of numbers that captures its meaning. Every one of those vectors lands in a vector store, sitting there and waiting.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/rag-indexing.svg') }}" alt="RAG Indexing Pipeline — documents in, vectors stored" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">Pipeline 2: Retrieval</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">This one runs every single time someone actually asks a question. The query gets embedded the same way the documents were. That query vector gets compared against everything sitting in the vector store using similarity search, and the closest matching chunks come back. Those chunks get folded into the prompt alongside the original question, and only then does the whole thing go to the LLM, which now has real context to answer from instead of guessing.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/rag-retrieval.svg') }}" alt="RAG Retrieval Pipeline — query in, grounded answer out" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Naive RAG, the version above, is genuinely useful and also genuinely fragile. It breaks the moment your questions get messy or your documents get dense. So the field moved fast from there. Advanced RAG adds work on both sides of the retrieval step: rewriting a sloppy query before it hits the vector store, then reranking whatever comes back so the best chunks actually rise to the top. Modular RAG stops treating the whole thing as one fixed chain and turns it into swappable parts, so you can change the retriever or the reranker without touching anything else. Corrective RAG and Self-RAG add a layer that checks its own homework: grading whether what it retrieved is actually good before letting the model answer, and going back to search again if it isn't. And at the far end sits Agentic RAG, where retrieval stops being a single step and becomes something the model plans, deciding what to look for, checking whether it found enough, and searching again until it has.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/rag-evolution.svg') }}" alt="RAG evolution — from naive to agentic" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">None of this makes an agent "agentic" by itself, though. RAG only ever hands the model information. It doesn't let the model do anything.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">An Agent Without Tools Is Just a Chatbot</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's the part I keep coming back to: RAG is worth nothing until you arm your agent with tools, actual access to services and actions it can take. Reading is not the same as doing. An agent that can only retrieve and answer is still, underneath it all, a very well-read chatbot. The moment it can call an API, send an email, query a database, or trigger a workflow, it crosses into something else entirely.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">There are two honest paths here, and which one fits you depends on how much code you want to write.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">If you're not a developer, n8n is a genuinely good answer. It's a visual, node-based automation tool: drag boxes, connect them, wire an LLM node to a database node to an email node, done. There are more n8n tutorials on YouTube than anyone could watch in a lifetime. I'll admit I've never actually sat through one myself, the interface was intuitive enough that I never needed to.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">If you're comfortable writing code, though, you end up somewhere else entirely, and that's where I've spent most of my time.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">OpenAI's Real Genius Isn't GPT, It's the SDK</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">I'll say something that might sound like an odd take: OpenAI's biggest achievement isn't GPT. It's the SDK sitting around it. Specifically, the way they solved a genuinely hard problem: getting an LLM, something that fundamentally just predicts the next token, to reliably talk back in structured, parseable JSON instead of a paragraph you have to hope you can regex your way through. I've put real time into understanding this properly, and it's worth doing.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The core idea is function calling, or tool calling. You describe a function to the model as a JSON schema: its name, what it does, what arguments it takes. The model never actually runs your function. What it does is decide, based on the conversation, whether that function is relevant right now, and if it is, it returns a structured JSON object saying "call this, with these arguments." You run the real function on your end and hand the result back. The model folds that result into its final answer.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's roughly what that looks like using the OpenAI Agents SDK, which wraps this whole loop into something much cleaner than writing the raw JSON schema by hand:</p>
+
+    <div class="my-6 rounded-xl bg-[#141417] border border-white/[0.08] overflow-hidden">
+      <div class="px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between text-xs text-zinc-400 font-mono">
+        <span>python</span>
+        <span class="text-zinc-600">OpenAI Agents SDK</span>
+      </div>
+      <pre class="p-4 sm:p-5 overflow-x-auto text-xs sm:text-sm font-mono text-zinc-300 leading-relaxed"><code><span class="text-purple-400">from</span> agents <span class="text-purple-400">import</span> Agent, Runner, function_tool
+
+<span class="text-yellow-400">@function_tool</span>
+<span class="text-blue-400">def</span> <span class="text-green-400">get_weather</span>(city: <span class="text-cyan-400">str</span>) -&gt; <span class="text-cyan-400">str</span>:
+    <span class="text-zinc-500">"""Fetch the current weather for a given city."""</span>
+    <span class="text-blue-400">return</span> <span class="text-emerald-300">f"It's 28°C and sunny in {city}."</span>
+
+agent = Agent(
+    name=<span class="text-emerald-300">"Weather Assistant"</span>,
+    instructions=<span class="text-emerald-300">"Help users with weather questions. Use the weather tool when you need real data."</span>,
+    tools=[get_weather],
+)
+
+result = Runner.run_sync(agent, <span class="text-emerald-300">"What's the weather in Ahmedabad right now?"</span>)
+<span class="text-blue-400">print</span>(result.final_output)</code></pre>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">That <code class="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-zinc-200">@function_tool</code> decorator is doing the unglamorous, genuinely clever part. It looks at your function's type hints and docstring and generates the JSON schema for you. Strip the SDK away and this is roughly what it built behind the scenes, and what the model sends back once it decides to use it:</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+      <div class="rounded-xl bg-[#141417] border border-white/[0.08] overflow-hidden">
+        <div class="px-4 py-2 bg-white/[0.02] border-b border-white/[0.06] text-xs text-zinc-400 font-mono">JSON Schema</div>
+        <pre class="p-4 overflow-x-auto text-xs font-mono text-zinc-300 leading-relaxed"><code>{
+  <span class="text-cyan-400">"name"</span>: <span class="text-emerald-300">"get_weather"</span>,
+  <span class="text-cyan-400">"description"</span>: <span class="text-emerald-300">"Fetch the current weather for a given city."</span>,
+  <span class="text-cyan-400">"parameters"</span>: {
+    <span class="text-cyan-400">"type"</span>: <span class="text-emerald-300">"object"</span>,
+    <span class="text-cyan-400">"properties"</span>: { <span class="text-cyan-400">"city"</span>: { <span class="text-cyan-400">"type"</span>: <span class="text-emerald-300">"string"</span> } },
+    <span class="text-cyan-400">"required"</span>: [<span class="text-emerald-300">"city"</span>]
+  }
+}</code></pre>
+      </div>
+      <div class="rounded-xl bg-[#141417] border border-white/[0.08] overflow-hidden">
+        <div class="px-4 py-2 bg-white/[0.02] border-b border-white/[0.06] text-xs text-zinc-400 font-mono">Model Tool Call Response</div>
+        <pre class="p-4 overflow-x-auto text-xs font-mono text-zinc-300 leading-relaxed"><code>{
+  <span class="text-cyan-400">"tool_call"</span>: <span class="text-emerald-300">"get_weather"</span>,
+  <span class="text-cyan-400">"arguments"</span>: { <span class="text-cyan-400">"city"</span>: <span class="text-emerald-300">"Ahmedabad"</span> }
+}</code></pre>
+      </div>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Laid out as a sequence, the whole loop looks like this:</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/tool-calling-sequence.svg') }}" alt="Tool calling sequence — the loop every agent framework is built on" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Describe a tool in JSON, let the model decide, execute for real, feed the result back. That loop is the actual foundation almost every agent framework you've heard of is quietly built on. Once you see it, you can't unsee it.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">What Actually Broke When I Built This</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">I built this exact loop by hand with raw OpenRouter requests before touching any framework. The first version only ran one round: the LLM returns a <code class="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-zinc-200">tool_call</code>, I execute it, and then... silence. No final answer. Just a dead end.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The problem was obvious once I found it, but it took me longer than I'd like to admit: the tool result needs to go back into the conversation with <code class="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-zinc-200">role: "tool"</code> and the <code class="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/[0.08] text-xs font-mono text-zinc-200">tool_call_id</code>, and then the LLM needs to be called a second time so it can fold the result into a natural language answer. Without that second call, the model never gets the chance to actually respond.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/agent-loop-broken-vs-fixed.svg') }}" alt="Broken vs fixed agent loop — one round vs proper feedback" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">That broken version is the reason I say this loop is the most important thing to understand. Frameworks hide it. The loop is still there.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">When One Agent Isn't Enough</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">All of this works beautifully for one agent doing one job. It starts creaking the moment you're running large orchestrations: several agents, several tools, heavy usage, and no interest in hand-tracking every single call yourself. At that point you need abstraction, and abstraction means picking an orchestration pattern before you pick a framework.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Orchestration is just the question of how multiple agents, or multiple steps, actually coordinate. A handful of patterns cover almost everything you'll run into. Sequential orchestration chains agents one after another, each picking up where the last left off: simple and predictable, but rigid. Parallel orchestration fans a task out to several agents at once and combines their answers at the end: faster, but harder to reconcile when the answers disagree. Hierarchical orchestration puts a manager agent on top, delegating pieces of the work to specialist workers underneath it, which is how most serious multi-agent systems end up structured once they outgrow a handful of agents. Routing, sometimes called handoff, uses a router to send a request straight to whichever specialist actually fits it. And loop orchestration keeps an agent and an evaluator talking to each other, redoing the work until the evaluator is satisfied. Most real systems end up combining two or three of these rather than picking just one.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/orchestration-patterns.svg') }}" alt="Five orchestration patterns — sequential, parallel, hierarchical, routing, loop" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">After building the manual loop by hand, I understood the concept, but I never wanted to write that boilerplate again. That's where the LangChain ecosystem comes in, and it's worth understanding as layers rather than four separate products.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">LangGraph sits at the bottom. It's the graph runtime, the actual engine that lets you define agents and steps as nodes on a graph, with real state, real persistence, and the ability to pause for a human to step in mid-run. Everything else in this stack is either built on it or designed to pair with it. LangChain sits above that as the layer most people meet first: a huge library of integrations and building blocks, plus a lighter agent harness for when you want more direct control over the loop than a fully managed one gives you. Deep Agents sits alongside LangChain, a step up in abstraction. It's described, accurately, as a batteries-included harness: planning, context management, and delegation to sub-agents, all included out of the box, openly inspired by tools like Claude Code. If you just want a genuinely capable agent without hand-building the harness yourself, this is where most people should probably start. And running underneath all three is LangSmith, the observability layer: tracing every decision an agent makes, catching failures, running evals, and handling deployment once you're ready to actually ship the thing.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/langchain-stack.svg') }}" alt="LangChain ecosystem — LangGraph, LangChain, Deep Agents, LangSmith" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Even that stack has a learning curve, though. And the story doesn't end there.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">When You Need to Trust an Agent With Real Code</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Here's where it gets personal. I run an AI coding agent against a live codebase, LawPrix, a Django platform with 22 apps, real users, and a scikit-learn routing model that decides which lawyer gets which case. Not a toy. Not a demo. A real product.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The question I had to answer before doing this: where's the line between what I'd let the agent change autonomously and what always needs my approval?</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">I set up a two-tier authority model. Tier 1 covered changes the agent could make autonomously: fixing lint issues, obvious bugs with clear scope, formatting. Low-blast-radius stuff. Tier 2 covered anything touching auth, permissions, or data handling: the agent could flag it and propose a fix, but I had to review and approve before it landed.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The agent caught a vulnerability I'd missed and a bug in the matching engine that had been live for months. Both would have been invisible to me for longer if I hadn't let it scan the full codebase. But the honest part is this: I still don't have a clean answer for where that trust boundary should be. Anything reversible and low-risk, I'm comfortable letting run autonomously. Anything touching authentication or payment logic gets a human review no matter how confident the agent is, because a wasted hour of review is cheap and a silent permission regression in production is not.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/security-audit.svg') }}" alt="Two-tier authority model for AI coding agents" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">This is the real question of agentic AI in practice. Not "can it do the thing?" but "can you trust it to do the thing without you watching?"</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Just Get It Done: CrewAI</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Eventually people looked at all of this: LangChain, LangGraph, Deep Agents, the whole ecosystem, and decided it was still too much ceremony for what they actually wanted, which was to describe a crew of agents, give them a job, and watch it run. That's the gap CrewAI fills.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">CrewAI organizes work around two ideas. A Crew is a group of agents, each with a role, a goal, and a backstory that shapes how it behaves, working through a set of tasks under a process that's either sequential or hierarchical with a manager agent on top. A Flow sits one level up, for when you want more deterministic, explicit control over exactly what happens and in what order, and a Flow can wrap a Crew inside it for the parts that genuinely benefit from an agent's judgment.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">What actually sold me, though, is the CLI. It's been pulled out into its own lightweight package now, so you can scaffold, run, test, and deploy a crew without dragging in the entire framework. You describe your agents and tasks, run one command, and get a live terminal UI showing nested progress for every agent as it works: not a wall of scrolling logs, an actual readable view of who's doing what right now. Deploying from there is another single command. For how easy it makes standing up a working orchestration, calling it legendary doesn't feel like an exaggeration.</p>
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='articles/agentix/crewai-flow.svg') }}" alt="CrewAI flow — create, define, run, deploy" class="w-full h-auto block" loading="lazy"/>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Where This Leaves Me</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Most agentic AI content sells you on the dream. The reality is messier. The tool-calling loop breaks. RAG retrieves garbage. The model calls the wrong tool with the wrong arguments and does it confidently. But when it works, when the pieces actually click, it does feel like something shifted. Not AGI. Not magic. Just a genuinely new kind of software that behaves less like a program and more like a coworker who sometimes needs supervision.</p>
+
+    <p class="text-zinc-500 leading-relaxed text-[15px] italic mb-8">I'm still working through more of this. There's a lot I haven't touched yet, and I'd rather write about it honestly in pieces than pretend I've got the whole picture right now. If you've actually shipped something agentic into production, I'd genuinely like to hear how far this map holds up against reality. That's usually where it gets interesting.</p>
+
+    <!-- ARTICLE CONTENT END -->
+
+  </article>
+
+  <footer class="mt-16 pt-8 border-t border-white/[0.04]">
+    <div class="flex items-center justify-between">
+      <a href="{{ url_for('articles') }}" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors">
+        &larr; All Articles
+      </a>
+      <a href="https://vishalaidasani.medium.com/agentix-in-the-real-world-76350443f009" target="_blank" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors flex items-center gap-2">
+        View on Medium
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+{{ super() }}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+
+      const closeMenu = () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+      };
+
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+    }
+  });
+</script>
+{% endblock %}
