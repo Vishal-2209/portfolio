@@ -1,4 +1,5 @@
-from flask import Flask, render_template, send_from_directory, redirect
+from flask import Flask, render_template, send_from_directory, redirect, Response
+from datetime import datetime
 
 app = Flask(__name__)
 
@@ -55,6 +56,11 @@ def robots():
 @app.route('/sitemap.xml')
 def sitemap():
     return send_from_directory('static', 'sitemap.xml')
+
+@app.route('/feed.xml')
+def rss_feed():
+    xml = render_template('feed.xml', build_date=datetime.utcnow().strftime('%a, %d %b %Y %H:%M:%S +0000'))
+    return Response(xml, mimetype='application/rss+xml')
 
 # Social redirects
 @app.route('/ln')

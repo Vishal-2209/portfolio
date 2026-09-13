@@ -3,7 +3,8 @@
 {% block seo %}
 <title>PGPulse — Case Study | Vishal Aidasani</title>
 <meta name="description" content="Case study of PGPulse, an advanced multi-tenant PG Management System powered by AI face recognition and meal prediction."/>
-<link class="canonical" href="https://www.va7.dev/projects/pgpulse"/>
+<meta name="keywords" content="pgpulse case study, pg management system, ai face recognition attendance, django react project, scikit-learn meal prediction, vishal aidasani, va7"/>
+<link rel="canonical" href="https://www.va7.dev/projects/pgpulse"/>
 
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://www.va7.dev/projects/pgpulse"/>
@@ -16,6 +17,18 @@
 <meta name="twitter:title" content="PGPulse Case Study — AI-Powered Management System"/>
 <meta name="twitter:description" content="Read how PGPulse automates PG operations with React, Django, InsightFace, and Scikit-Learn."/>
 <meta name="twitter:image" content="https://www.va7.dev/static/project%20images/pgpulse/1.webp"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.va7.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.va7.dev/#projects"},
+    {"@type": "ListItem", "position": 3, "name": "PGPulse"}
+  ]
+}
+</script>
 {% endblock %}
 
 {% block project_image %}{{ url_for('static', filename='pgpulse-logo.png') }}{% endblock %}

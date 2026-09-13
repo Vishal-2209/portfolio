@@ -3,6 +3,7 @@
 {% block seo %}
 <title>LawPrix — Case Study | Vishal Aidasani</title>
 <meta name="description" content="Case study of LawPrix, a live legal-tech SaaS platform bridging clients and verified lawyers using Machine Learning for case routing."/>
+<meta name="keywords" content="lawprix case study, legal tech saas, django react project, machine learning case routing, legal tech ai, vishal aidasani, va7"/>
 <link rel="canonical" href="https://www.va7.dev/projects/lawprix"/>
 
 <meta property="og:type" content="article"/>
@@ -16,6 +17,18 @@
 <meta name="twitter:title" content="LawPrix Case Study — ML-Driven Legal Tech SaaS"/>
 <meta name="twitter:description" content="Read how LawPrix routes legal cases intelligently to verified lawyers using Django, React, Supabase, Firebase, and OpenRouter LLMs."/>
 <meta name="twitter:image" content="https://www.va7.dev/static/law-prix-logo.png"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.va7.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.va7.dev/#projects"},
+    {"@type": "ListItem", "position": 3, "name": "LawPrix"}
+  ]
+}
+</script>
 {% endblock %}
 
 {% block project_image %}{{ url_for('static', filename='law-prix-logo.png') }}{% endblock %}

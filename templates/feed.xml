@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Vishal Aidasani — Articles</title>
+    <link>https://www.va7.dev/articles</link>
+    <description>Technical articles by Vishal Aidasani on software architecture, backend engineering, and agentic AI systems.</description>
+    <language>en</language>
+    <lastBuildDate>{{ build_date }}</lastBuildDate>
+    <atom:link href="https://www.va7.dev/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Agentix in the Real World</title>
+      <link>https://www.va7.dev/articles/agentix-in-the-real-world</link>
+      <description>A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, LangChain orchestration, and CrewAI workflows.</description>
+      <pubDate>Sat, 12 Sep 2026 08:00:00 +0000</pubDate>
+      <dc:creator>Vishal Aidasani</dc:creator>
+      <guid>https://www.va7.dev/articles/agentix-in-the-real-world</guid>
+    </item>
+
+    <item>
+      <title>Spotify Didn't Invent Streaming. It Destroyed Piracy.</title>
+      <link>https://www.va7.dev/articles/spotify-from-piracy-to-platform</link>
+      <description>How Spotify didn't invent streaming — it destroyed piracy. A deep dive into Spotify's origin story, backend architecture, and the engineering that changed music forever.</description>
+      <pubDate>Wed, 14 May 2026 08:00:00 +0000</pubDate>
+      <dc:creator>Vishal Aidasani</dc:creator>
+      <guid>https://www.va7.dev/articles/spotify-from-piracy-to-platform</guid>
+    </item>
+
+  </channel>
+</rss>
