@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Projects | Vishal Aidasani</title>
+<meta name="description" content="All projects by Vishal Aidasani — Stayora, LawPrix and Nexus. Production web apps built with Django, React, PostgreSQL and AI."/>
+<meta name="keywords" content="vishal aidasani projects, stayora pg management, lawprix legal tech, nexus student platform, django react developer portfolio, va7"/>
+<link rel="canonical" href="https://www.va7.dev/projects"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.va7.dev/projects"/>
+<meta property="og:title" content="Projects | Vishal Aidasani"/>
+<meta property="og:description" content="All projects by Vishal Aidasani — Stayora, LawPrix and Nexus. Production web apps built with Django, React, PostgreSQL and AI."/>
+<meta property="og:image" content="https://www.va7.dev/static/og-cover.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Projects by Vishal Aidasani — Stayora, LawPrix and Nexus"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://www.va7.dev/projects"/>
+<meta name="twitter:title" content="Projects | Vishal Aidasani"/>
+<meta name="twitter:description" content="All projects by Vishal Aidasani — Stayora, LawPrix and Nexus. Production web apps built with Django, React, PostgreSQL and AI."/>
+<meta name="twitter:image" content="https://www.va7.dev/static/og-cover.png"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Projects",
+  "url": "https://www.va7.dev/projects",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Vishal Aidasani",
+    "url": "https://www.va7.dev/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Projects by Vishal Aidasani",
+  "itemListOrder": "https://schema.org/ItemListOrderDescending",
+  "numberOfItems": 3,
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "LawPrix", "url": "https://www.va7.dev/projects/lawprix"},
+    {"@type": "ListItem", "position": 2, "name": "Stayora", "url": "https://www.va7.dev/projects/stayora"},
+    {"@type": "ListItem", "position": 3, "name": "Nexus", "url": "https://www.va7.dev/projects/nexus"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block navigation %}
+<nav class="fixed top-0 inset-x-0 z-50 bg-[#111113]/75 backdrop-blur-xl border-b border-white/[0.04]">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="{{ url_for('homepage') }}" class="font-heading font-semibold text-lg tracking-tight text-white">Vishal Aidasani</a>
+    <div class="hidden sm:flex gap-8 text-sm font-medium">
+      <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors">About</a>
+      <a href="{{ url_for('projects_index') }}" class="text-white nav-active">Projects</a>
+      <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors">Experience</a>
+      <a href="{{ url_for('articles') }}" class="hover:text-white transition-colors">Articles</a>
+      <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors">Stack</a>
+      <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors">Contact</a>
+      <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-4 py-1.5 -my-1.5 rounded-full border border-white/20 hover:bg-white/10 transition-colors ml-2">Resume</a>
+    </div>
+
+    <button id="mobile-menu-btn" class="sm:hidden p-2 -mr-2 text-zinc-400 hover:text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    </button>
+  </div>
+</nav>
+
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#111113] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
+  <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-zinc-400 hover:text-white transition-colors">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  </button>
+  <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors mobile-link">About</a>
+  <a href="{{ url_for('projects_index') }}" class="text-white mobile-link">Projects</a>
+  <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors mobile-link">Experience</a>
+  <a href="{{ url_for('articles') }}" class="hover:text-white transition-colors mobile-link">Articles</a>
+  <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors mobile-link">Stack</a>
+  <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors mobile-link">Contact</a>
+  <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-8 py-3 rounded-full border border-white/20 hover:bg-white/10 transition-colors mt-4">Resume</a>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<main class="max-w-3xl mx-auto px-5 sm:px-6 pt-28 sm:pt-32 pb-24">
+
+  <header class="mb-8 sm:mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-zinc-300 mb-5 backdrop-blur-sm">
+      <i class="fa-solid fa-layer-group text-[10px]"></i>
+      Selected Work
+    </div>
+    <h1 class="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">My Projects</h1>
+    <p class="text-zinc-500 leading-relaxed max-w-xl">Products I've designed, built and shipped. Open a case study for the architecture, or jump straight to the live app.</p>
+  </header>
+
+  {% set projects = [
+    {'name': 'LawPrix',  'domain': 'lawprix.va7.dev',  'endpoint': 'lawprix',  'live': 'https://lawprix.va7.dev',  'icon': 'project_icons/lawprix.png'},
+    {'name': 'Stayora',  'domain': 'stayora.va7.dev',  'endpoint': 'stayora',  'live': 'https://stayora.va7.dev',  'icon': 'project_icons/stayora.png'},
+    {'name': 'Nexus',    'domain': 'nexus.va7.dev',    'endpoint': 'nexus',    'live': 'https://nexus.va7.dev',    'icon': 'project_icons/nexus.png'}
+  ] %}
+
+  <section class="flex flex-col gap-3 sm:gap-4">
+    {% for project in projects %}
+    <div class="reveal group relative flex items-center gap-4 sm:gap-5 rounded-2xl border border-white/[0.06] bg-[#0d0d0f] px-4 sm:px-5 py-4 sm:py-5 transition-all duration-300 hover:border-white/[0.14] hover:bg-[#131316]" data-delay="{{ loop.index0 * 80 }}">
+
+      <!-- Whole row opens the case study; the arrow below stays an external link -->
+      <a href="{{ url_for(project.endpoint) }}" class="absolute inset-0 z-10 rounded-2xl" aria-label="{{ project.name }} case study"></a>
+
+      <div class="shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-white/10 shadow-[0_6px_20px_rgba(0,0,0,0.35)]">
+        <img src="{{ url_for('static', filename=project.icon) }}" alt="{{ project.name }} logo" class="w-full h-full object-cover"/>
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <h2 class="font-heading text-base sm:text-lg font-semibold text-white tracking-tight truncate">{{ project.name }}</h2>
+        <p class="text-[13px] sm:text-sm text-zinc-500 truncate">{{ project.domain }}</p>
+      </div>
+
+      <a href="{{ project.live }}" target="_blank" rel="noopener noreferrer" class="relative z-20 shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/10 text-zinc-300 transition-all duration-300 group-hover:bg-white group-hover:text-black group-hover:border-white group-hover:scale-105" aria-label="Open {{ project.domain }}" title="Open {{ project.domain }}">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"></path></svg>
+      </a>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="mt-20 py-10 border-t border-white/[0.04] text-center">
+    <p class="text-zinc-600 text-sm mb-4">More in the works.</p>
+    <a href="{{ url_for('homepage') }}" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">
+      &larr; Back to Portfolio
+    </a>
+  </section>
+
+</main>
+
+{% endblock %}
+
+{% block footer %}
+<footer class="border-t border-white/[0.04] bg-[#0a0a0c] relative overflow-hidden">
+  <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-zinc-800/20 via-transparent to-transparent pointer-events-none"></div>
+  
+  <div class="max-w-4xl mx-auto px-6 py-16 relative z-10">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-8 mb-12">
+      <div class="text-center sm:text-left">
+        <h2 class="font-heading text-2xl font-bold text-white mb-2">Let's build together.</h2>
+        <p class="text-sm text-zinc-400">Open for internships, freelance, and full-time roles.</p>
+      </div>
+      
+      <a href="mailto:hello@va7.dev" class="inline-flex items-center gap-3 px-6 py-3 rounded-md bg-white text-black font-semibold text-sm hover:bg-zinc-200 transition-colors shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+        Get in touch
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+      </a>
+    </div>
+
+    <div class="h-px w-full bg-white/[0.04] mb-8"></div>
+
+    <nav class="flex flex-wrap justify-center sm:justify-start gap-x-6 gap-y-3 mb-8 text-sm font-medium text-zinc-500" aria-label="Footer">
+      <a href="{{ url_for('homepage') }}" class="hover:text-white transition-colors">Home</a>
+      <a href="{{ url_for('projects_index') }}" class="hover:text-white transition-colors">Projects</a>
+      <a href="{{ url_for('articles') }}" class="hover:text-white transition-colors">Articles</a>
+      <a href="{{ url_for('links') }}" class="hover:text-white transition-colors">Links</a>
+      <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="hover:text-white transition-colors">Resume</a>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/vishal-2209" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors">
+          <i class="fa-brands fa-github text-sm"></i>
+        </a>
+        <a href="https://linkedin.com/in/vishal-aidasani" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors">
+          <i class="fa-brands fa-linkedin-in text-sm"></i>
+        </a>
+        <a href="https://x.com/Vi27888Vishal" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors">
+          <i class="fa-brands fa-x-twitter text-sm"></i>
+        </a>
+      </div>
+      
+      <div class="text-xs font-medium text-zinc-600 tracking-wide">
+        &copy; 2026 Vishal Aidasani. All rights reserved.
+      </div>
+    </div>
+  </div>
+</footer>
+{% endblock %}
+
+{% block extra_scripts %}
+{{ super() }}
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+
+      const closeMenu = () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        document.body.style.overflow = 'auto';
+      };
+
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+    }
+  });
+</script>
+{% endblock %}

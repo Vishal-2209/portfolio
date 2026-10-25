@@ -14,6 +14,10 @@ def homepage():
 def links():
     return render_template('links.html')
 
+@app.route('/projects')
+def projects_index():
+    return render_template('projects.html')
+
 @app.route('/projects/lawprix')
 def lawprix():
     return render_template('projects/lawprix.html')
@@ -22,9 +26,14 @@ def lawprix():
 def nexus():
     return render_template('projects/nexus.html')
 
+@app.route('/projects/stayora')
+def stayora():
+    return render_template('projects/stayora.html')
+
 @app.route('/projects/pgpulse')
 def pgpulse():
-    return render_template('projects/pgpulse.html')
+    """Legacy URL — PGPulse was rebranded to Stayora."""
+    return redirect('/projects/stayora', code=301)
 
 
 @app.route('/articles')

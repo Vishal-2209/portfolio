@@ -9,6 +9,31 @@
   {% block seo %}
   {% endblock %}
 
+  <!-- Global SEO defaults. Page-level tags above render first, so they win
+       wherever a page sets the same property. -->
+  <meta name="theme-color" content="#111113"/>
+  <meta property="og:site_name" content="Vishal Aidasani — va7.dev"/>
+  <meta property="og:locale" content="en_IN"/>
+  <meta name="twitter:site" content="@vishal_aidasani"/>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Vishal Aidasani",
+    "alternateName": "va7",
+    "url": "https://www.va7.dev/",
+    "inLanguage": "en",
+    "publisher": {
+      "@type": "Person",
+      "name": "Vishal Aidasani",
+      "url": "https://www.va7.dev/"
+    }
+  }
+  </script>
+
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='image.png') }}" />
   <link rel="apple-touch-icon" href="{{ url_for('static', filename='image.png') }}"/>
   <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}"/>
