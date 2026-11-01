@@ -55,23 +55,7 @@
   {% block extra_head_scripts %}
   {% endblock %}
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            heading: ['Outfit', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            brand: '#f5f5f4',
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/output.css') }}" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
 
@@ -116,6 +100,35 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
+    }
+
+    /* Focus visible for keyboard users */
+    :focus-visible {
+      outline: 2px solid #f5f5f4;
+      outline-offset: 2px;
+    }
+
+    /* Skip to main content link */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      z-index: 9999;
+    }
+    .skip-link:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      padding: 10px 16px;
+      background: #f5f5f4;
+      color: #111113;
+      font-weight: 600;
+      border-radius: 4px;
+      text-decoration: none;
+      z-index: 9999;
     }
 
     .nav-active::after {
