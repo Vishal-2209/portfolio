@@ -9,7 +9,7 @@
 <meta property="og:type" content="article"/>
 <meta property="og:url" content="https://www.va7.dev/projects/lawprix"/>
 <meta property="og:title" content="LawPrix Case Study — ML-Driven Legal Tech SaaS"/>
-<meta property="og:description" content="Read how LawPrix routes legal cases intelligently to verified lawyers using Django, React, Supabase, Firebase, and OpenRouter LLMs."/>
+<meta property="og:description" content="Read how LawPrix routes legal cases to verified lawyers using Django, DRF, React, scikit-learn, Celery, Redis, Supabase, and OpenRouter LLMs."/>
 <meta property="og:image" content="https://www.va7.dev/static/project_images/lawprix/1.png"/>
 <meta property="og:image:width" content="1536"/>
 <meta property="og:image:height" content="1024"/>
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:url" content="https://www.va7.dev/projects/lawprix"/>
 <meta name="twitter:title" content="LawPrix Case Study — ML-Driven Legal Tech SaaS"/>
-<meta name="twitter:description" content="Read how LawPrix routes legal cases intelligently to verified lawyers using Django, React, Supabase, Firebase, and OpenRouter LLMs."/>
+<meta name="twitter:description" content="Read how LawPrix routes legal cases to verified lawyers using Django, DRF, React, scikit-learn, Celery, Redis, Supabase, and OpenRouter LLMs."/>
 <meta name="twitter:image" content="https://www.va7.dev/static/project_images/lawprix/1.png"/>
 
 <script type="application/ld+json">
@@ -58,7 +58,7 @@
 {% block project_title_alt %}LawPrix Dashboard Mockup{% endblock %}
 {% block project_tag %}SaaS Platform{% endblock %}
 {% block project_title %}LawPrix{% endblock %}
-{% block project_subtitle %}A live legal-tech SaaS platform bridging the gap between clients and verified lawyers using Machine Learning for intelligent case routing.{% endblock %}
+{% block project_subtitle %}A live multi-portal legal-tech SaaS platform with separate portals for clients, businesses, and verified lawyers behind a single DRF API, ML case routing, and async LLM assessment.{% endblock %}
 {% block project_role %}Full Stack Developer{% endblock %}
 {% block project_timeline %}Aug 2025 – Present{% endblock %}
 {% block project_stat_title %}Status{% endblock %}
@@ -95,7 +95,7 @@
     </div>
     <h3 class="font-heading text-lg font-semibold text-white mb-2">LLM-Powered Analysis</h3>
     <p class="text-sm text-zinc-500 leading-relaxed">
-      Integrated Large Language Models via OpenRouter API to provide automated, intelligent case analysis and summarization for lawyers.
+      Integrated NVIDIA NIM and OpenAI LLMs via OpenRouter with asynchronous processing on Celery and Redis to provide automated case assessment and summarization.
     </p>
   </div>
 
@@ -153,7 +153,7 @@
         <div class="w-10 h-10 rounded-full bg-[#34d399]/10 flex items-center justify-center text-[#34d399] mb-3 border border-[#34d399]/30 shadow-[0_0_20px_rgba(52,211,153,0.25)]">
           <i class="fa-solid fa-server text-lg"></i>
         </div>
-        <span class="font-semibold text-white tracking-wide text-sm whitespace-nowrap">Django API</span>
+        <span class="font-semibold text-white tracking-wide text-sm whitespace-nowrap">Django / DRF API</span>
       </div>
     </div>
 
@@ -268,10 +268,12 @@
 
 {% block project_tags %}
 <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Django</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">DRF</span>
 <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">React.js</span>
-<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Supabase</span>
-<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">JWT</span>
-<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">OpenRouter API</span>
 <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">scikit-learn</span>
-<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Python</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Redis</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Celery</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Supabase</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">OpenRouter</span>
+<span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300">Render</span>
 {% endblock %}
