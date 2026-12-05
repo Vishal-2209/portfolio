@@ -96,7 +96,7 @@ def redirect_instagram():
 @app.route('/x')
 @app.route('/twitter')
 def redirect_x():
-    return redirect("https://x.com/Vi27888Vishal")
+    return redirect("https://x.com/vishal_va7")
 
 @app.route('/medium')
 @app.route('/med')
