@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Contact | Vishal Aidasani</title>
+<meta name="description" content="Get in touch with Vishal Aidasani — full-stack Python developer and agentic AI engineer in Ahmedabad, India."/>
+<meta name="keywords" content="contact vishal aidasani, hire python developer ahmedabad, django react developer contact, agentic ai engineer india, va7 contact"/>
+<link rel="canonical" href="https://www.va7.dev/contact"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.va7.dev/contact"/>
+<meta property="og:title" content="Contact | Vishal Aidasani"/>
+<meta property="og:description" content="Get in touch with Vishal Aidasani — full-stack Python developer and agentic AI engineer in Ahmedabad, India."/>
+<meta property="og:image" content="https://www.va7.dev/static/og-cover.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://www.va7.dev/contact"/>
+<meta name="twitter:title" content="Contact | Vishal Aidasani"/>
+<meta name="twitter:description" content="Get in touch with Vishal Aidasani — full-stack Python developer and agentic AI engineer in Ahmedabad, India."/>
+<meta name="twitter:image" content="https://www.va7.dev/static/og-cover.png"/>
+<meta name="twitter:creator" content="@vishal_va7"/>
+<meta name="theme-color" content="#111113"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "Contact Vishal Aidasani",
+  "url": "https://www.va7.dev/contact",
+  "inLanguage": "en",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Vishal Aidasani",
+    "url": "https://www.va7.dev/",
+    "email": "mailto:vishal@va7.dev",
+    "telephone": "+918000516769"
+  }
+}
+</script>
+{% endblock %}
+
+{% block navigation %}
+{% include "partials/site_nav.html" %}
+{% endblock %}
+
+{% block content %}
+<main id="main" class="max-w-xl mx-auto px-6 pt-32 pb-24">
+
+  <h1 class="sr-only">Contact Vishal Aidasani</h1>
+
+  <div class="bg-white/[0.02] border border-white/[0.05] rounded-xl p-6 sm:p-8">
+    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="flex flex-col gap-5">
+      <input type="hidden" name="access_key" value="13991283-9360-4e80-8fda-c9b63cf96ba7">
+      <input type="hidden" name="subject" value="New enquiry from va7.dev/contact">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <div>
+          <label for="contact-name" class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Name</label>
+          <input id="contact-name" type="text" name="name" required autocomplete="name" class="w-full bg-black/40 border border-white/[0.05] rounded-md px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-white/20 focus:bg-white/[0.02] transition-all placeholder:text-zinc-600" placeholder="Your name">
+        </div>
+        <div>
+          <label for="contact-email" class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Email</label>
+          <input id="contact-email" type="email" name="email" required autocomplete="email" class="w-full bg-black/40 border border-white/[0.05] rounded-md px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-white/20 focus:bg-white/[0.02] transition-all placeholder:text-zinc-600" placeholder="you@example.com">
+        </div>
+      </div>
+
+      <div>
+        <label for="contact-message" class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Message</label>
+        <textarea id="contact-message" name="message" required rows="5" class="w-full bg-black/40 border border-white/[0.05] rounded-md px-4 py-3 text-sm text-zinc-300 focus:outline-none focus:border-white/20 focus:bg-white/[0.02] transition-all placeholder:text-zinc-600 resize-none" placeholder="Tell me a little about the project or role..."></textarea>
+      </div>
+
+      <button type="submit" class="w-full bg-white text-black font-semibold text-sm py-3.5 rounded-md hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2">
+        <span id="submit-btn-text">Send Message</span>
+        <i id="submit-btn-icon" class="fa-solid fa-paper-plane text-xs"></i>
+      </button>
+    </form>
+  </div>
+
+</main>
+
+<!-- Success Modal -->
+<div id="success-modal" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="success-modal-content" class="flex flex-col items-center justify-center transform scale-90 transition-transform duration-300">
+    <div class="w-20 h-20 rounded-full bg-green-500 flex items-center justify-center shadow-[0_0_40px_rgba(34,197,94,0.3)] mb-5 relative">
+      <div class="absolute inset-0 rounded-full border-2 border-green-400 animate-ping opacity-30"></div>
+      <i class="fa-solid fa-check text-white text-3xl"></i>
+    </div>
+    <h3 class="text-white text-2xl font-semibold mb-2">Message Sent</h3>
+    <p class="text-zinc-400 text-sm">I'll get back to you shortly</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{{ super() }}
+<script src="{{ url_for('static', filename='js/contact-form.js') }}"></script>
+{% endblock %}

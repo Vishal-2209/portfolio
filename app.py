@@ -1,5 +1,7 @@
-from flask import Flask, render_template, send_from_directory, redirect, Response
+from flask import Flask, render_template, send_from_directory, redirect, Response, abort, url_for
 from datetime import datetime
+
+from certifications import BADGES, BADGES_BY_ID, BADGES_BY_SLUG
 
 app = Flask(__name__)
 
@@ -7,7 +9,12 @@ app = Flask(__name__)
 @app.route('/')
 @app.route('/home')
 def homepage():
-    return render_template('index.html')
+    return render_template('index.html', badges=BADGES)
+
+
+@app.route('/contact')
+def contact():
+    return render_template('contact.html')
 
 @app.route('/socials')
 @app.route('/links')
@@ -36,17 +43,65 @@ def pgpulse():
     return redirect('/projects/stayora', code=301)
 
 
+# Numbered project aliases (canonical URLs are the named routes above).
+@app.route('/projects/1')
+def project_1():
+    return redirect(url_for('lawprix'), code=301)
+
+@app.route('/projects/2')
+def project_2():
+    return redirect(url_for('stayora'), code=301)
+
+@app.route('/projects/3')
+def project_3():
+    return redirect(url_for('nexus'), code=301)
+
+
+# Certifications / badges
+@app.route('/badges')
+def badges():
+    return render_template('badges.html', badges=BADGES)
+
+@app.route('/badges/<int:badge_id>')
+def badge(badge_id):
+    badge = BADGES_BY_ID.get(badge_id)
+    if not badge:
+        abort(404)
+    index = BADGES.index(badge)
+    prev_badge = BADGES[index - 1]
+    next_badge = BADGES[(index + 1) % len(BADGES)]
+    return render_template('badge.html', badge=badge, prev_badge=prev_badge, next_badge=next_badge, badges=BADGES)
+
+@app.route('/badges/<slug>')
+def badge_slug(slug):
+    badge = BADGES_BY_SLUG.get(slug)
+    if not badge:
+        abort(404)
+    return redirect(url_for('badge', badge_id=badge['id']), code=301)
+
+@app.route('/certifications')
+@app.route('/certificates')
+def badges_alias():
+    return redirect(url_for('badges'), code=301)
+
+@app.route('/certificate/<int:badge_id>')
+def certificate_alias(badge_id):
+    return redirect(url_for('badge', badge_id=badge_id), code=301)
+
+
 @app.route('/articles')
 def articles():
     return render_template('articles.html')
 
-@app.route('/articles/1')
 @app.route('/articles/spotify-from-piracy-to-platform')
+@app.route('/articles/spotify')
+@app.route('/articles/1')
 def article_spotify():
     return render_template('articles/spotify.html')
 
-@app.route('/articles/2')
 @app.route('/articles/agentix-in-the-real-world')
+@app.route('/articles/agentix')
+@app.route('/articles/2')
 def article_agentix():
     return render_template('articles/agentix.html')
 
@@ -120,7 +175,7 @@ def success():
 
 @app.errorhandler(404)
 def page_not_found(e):
-    return render_template('404.html')
+    return render_template('404.html'), 404
 
 
 if __name__ == "__main__":

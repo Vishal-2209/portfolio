@@ -82,8 +82,19 @@
   </div>
 
   <!-- 4. Screenshots Gallery -->
-  <div class="mb-8 overflow-hidden relative">
-    <div class="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-4 pb-4 hide-scrollbar pr-6">
+  <div class="mb-8 relative">
+    <div class="flex items-center justify-between gap-4 mb-3">
+      <h2 class="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">Project screenshots</h2>
+      <div class="flex items-center gap-2">
+        <button type="button" id="screenshots-prev" class="gallery-scroll-btn w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08]" aria-label="Scroll screenshots left" aria-controls="project-screenshots">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button type="button" id="screenshots-next" class="gallery-scroll-btn w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08]" aria-label="Scroll screenshots right" aria-controls="project-screenshots">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div id="project-screenshots" class="flex overflow-x-auto snap-x snap-mandatory gap-3 sm:gap-4 pb-4 hide-scrollbar pr-6">
       {% block project_screenshots %}{% endblock %}
     </div>
   </div>
@@ -120,6 +131,13 @@
 .hide-scrollbar {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+}
+.gallery-scroll-btn {
+  transition: color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.gallery-scroll-btn:disabled {
+  opacity: 0.3;
+  pointer-events: none;
 }
 </style>
 {% endblock %}
@@ -162,4 +180,44 @@
     </div>
   </div>
 </footer>
+{% endblock %}
+
+{% block extra_scripts %}
+{{ super() }}
+<script>
+(function () {
+  'use strict';
+
+  var track = document.getElementById('project-screenshots');
+  var prev = document.getElementById('screenshots-prev');
+  var next = document.getElementById('screenshots-next');
+  if (!track || !prev || !next) return;
+
+  function maxScroll() {
+    return track.scrollWidth - track.clientWidth;
+  }
+
+  function updateButtons() {
+    var max = maxScroll();
+    prev.disabled = max <= 2 || track.scrollLeft <= 2;
+    next.disabled = max <= 2 || track.scrollLeft >= max - 2;
+  }
+
+  function step() {
+    return Math.max(track.clientWidth * 0.8, 240);
+  }
+
+  prev.addEventListener('click', function () {
+    track.scrollBy({ left: -step(), behavior: 'smooth' });
+  });
+
+  next.addEventListener('click', function () {
+    track.scrollBy({ left: step(), behavior: 'smooth' });
+  });
+
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+})();
+</script>
 {% endblock %}

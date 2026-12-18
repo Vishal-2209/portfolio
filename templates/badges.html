@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Certifications &amp; Badges | Vishal Aidasani</title>
+<meta name="description" content="Certifications and badges earned by Vishal Aidasani — Anthropic Claude Academy, OpenAI Academy, HackerRank, Coursera and Udemy credentials."/>
+<meta name="keywords" content="vishal aidasani certifications, vishal aidasani certificates, anthropic ai fluency, openai ai foundations, hackerrank software engineer, coursera machine learning, udemy ui ux, va7"/>
+<link rel="canonical" href="https://www.va7.dev/badges"/>
+
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://www.va7.dev/badges"/>
+<meta property="og:title" content="Certifications &amp; Badges | Vishal Aidasani"/>
+<meta property="og:description" content="Certifications and badges earned by Vishal Aidasani across AI, software engineering and design."/>
+<meta property="og:image" content="https://www.va7.dev/static/og-cover.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Certifications and badges earned by Vishal Aidasani"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://www.va7.dev/badges"/>
+<meta name="twitter:title" content="Certifications &amp; Badges | Vishal Aidasani"/>
+<meta name="twitter:description" content="Certifications and badges earned by Vishal Aidasani across AI, software engineering and design."/>
+<meta name="twitter:image" content="https://www.va7.dev/static/og-cover.png"/>
+<meta name="twitter:creator" content="@vishal_va7"/>
+<meta name="theme-color" content="#111113"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Certifications & Badges",
+  "url": "https://www.va7.dev/badges",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "Vishal Aidasani",
+    "url": "https://www.va7.dev/"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Certifications and badges by Vishal Aidasani",
+  "numberOfItems": {{ badges|length }},
+  "itemListElement": [
+    {% for badge in badges %}
+    {"@type": "ListItem", "position": {{ badge.id }}, "name": {{ badge.title|tojson }}, "url": "https://www.va7.dev/badges/{{ badge.id }}"}{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block navigation %}
+{% include "partials/site_nav.html" %}
+{% endblock %}
+
+{% block content %}
+<main id="main" class="max-w-5xl mx-auto px-6 pt-32 pb-24">
+
+  <a href="{{ url_for('homepage') }}" class="inline-flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-white transition-colors mb-10 group">
+    <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path></svg>
+    Portfolio
+  </a>
+
+  <header class="mb-12">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-green-500/10 border border-green-500/20 text-xs font-medium text-green-400 mb-5">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      {{ badges|length }} verified credentials
+    </div>
+    <h1 class="font-heading text-4xl sm:text-5xl font-bold text-white tracking-tight mb-4">Certifications &amp; Badges.</h1>
+    <p class="text-zinc-400 leading-relaxed max-w-xl">
+      Certificates and credentials I've earned across AI, software engineering and design.
+      Open any badge to see the certificate and verify it at the source.
+    </p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for badge in badges %}
+    <a href="{{ url_for('badge', badge_id=badge.id) }}" class="reveal project-card group" {% if loop.index0 %}data-delay="{{ loop.index0 * 60 }}"{% endif %}>
+      <div class="relative w-full aspect-[4/3] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+        <img src="{{ url_for('static', filename=badge.thumb) }}" alt="{{ badge.alt }}" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy"/>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f]/60 to-transparent pointer-events-none"></div>
+      </div>
+      <div class="p-7 flex flex-col justify-between flex-1">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">{{ badge.issuer }}</span>
+          <span class="text-xs text-zinc-600 ml-auto">{{ badge.date }}</span>
+        </div>
+        <h2 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors mb-3">{{ badge.title }}</h2>
+        <p class="text-sm text-zinc-500 leading-relaxed line-clamp-3 mb-5">{{ badge.description }}</p>
+        <div class="flex items-center gap-2 mt-auto text-xs font-medium text-zinc-600 group-hover:text-emerald-400 transition-colors">
+          View credential
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="mt-12 pt-8 border-t border-white/[0.06] flex items-center justify-between gap-4">
+    <a href="{{ url_for('homepage') }}#certifications" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors">&larr; Back to portfolio</a>
+    <a href="{{ url_for('contact') }}" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors">Get in touch &rarr;</a>
+  </div>
+
+</main>
+{% endblock %}
