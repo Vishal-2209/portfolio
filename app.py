@@ -105,6 +105,12 @@ def article_spotify():
 def article_agentix():
     return render_template('articles/agentix.html')
 
+@app.route('/articles/beyond-the-llm')
+@app.route('/articles/beyond-the-llm-what-actually-separates-agents-harnesses-and-bots')
+@app.route('/articles/3')
+def article_beyond_llm():
+    return render_template('articles/beyond-llm.html')
+
 @app.route('/manifest.json')
 def manifest():
     return send_from_directory('static', 'manifest.json')

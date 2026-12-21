@@ -9,6 +9,15 @@
     <atom:link href="https://www.va7.dev/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
+      <title>Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots</title>
+      <link>https://www.va7.dev/articles/beyond-the-llm</link>
+      <description>Once models cross the good enough bar, the harness is the product. A look at the harness tax, prompt caching, idle drain, and how Claude Code, OpenCode, Antigravity, T3 Code, Grok Bot, and OpenMausBot really differ.</description>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0000</pubDate>
+      <dc:creator>Vishal Aidasani</dc:creator>
+      <guid>https://www.va7.dev/articles/beyond-the-llm</guid>
+    </item>
+
+    <item>
       <title>Agentix in the Real World</title>
       <link>https://www.va7.dev/articles/agentix-in-the-real-world</link>
       <description>A hands-on exploration of agentic AI, machine learning fundamentals, RAG pipelines, OpenAI tool calling loops, LangChain orchestration, and CrewAI workflows.</description>

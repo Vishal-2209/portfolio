@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block seo %}
+<title>Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots | Vishal Aidasani</title>
+<meta name="description" content="A look at what actually separates AI agents, harnesses, and bots beyond the underlying model — the harness tax, prompt caching, idle drain, and how Claude Code, OpenCode, Antigravity, T3 Code, Grok Bot, and OpenMausBot compare."/>
+<meta name="keywords" content="ai agents, agent harness, llm, harness tax, prompt caching, idle drain, claude code, opencode, antigravity, t3 code, grok bot, openmausbot, ai architecture, vishal aidasani, va7"/>
+<link rel="canonical" href="https://www.va7.dev/articles/beyond-the-llm"/>
+
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://www.va7.dev/articles/beyond-the-llm"/>
+<meta property="og:title" content="Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots"/>
+<meta property="og:description" content="Once models cross the good enough bar, the harness is the product. A look at the harness tax, prompt caching, idle drain, and how today's agent tools really differ."/>
+<meta property="og:image" content="https://www.va7.dev/static/blog_thumbnails/3-beyond-llm-thumb.png"/>
+<meta property="og:image:width" content="1280"/>
+<meta property="og:image:height" content="720"/>
+<meta property="og:site_name" content="Vishal Aidasani Portfolio"/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="article:published_time" content="2026-12-21T08:00:00+00:00"/>
+<meta property="article:modified_time" content="2026-12-21T08:00:00+00:00"/>
+<meta property="article:author" content="Vishal Aidasani"/>
+<meta property="article:tag" content="AI Agents"/>
+<meta property="article:tag" content="Agent Harness"/>
+<meta property="article:tag" content="LLM"/>
+<meta property="article:tag" content="Prompt Caching"/>
+<meta property="article:tag" content="Architecture"/>
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:url" content="https://www.va7.dev/articles/beyond-the-llm"/>
+<meta name="twitter:title" content="Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots"/>
+<meta name="twitter:description" content="Once models cross the good enough bar, the harness is the product. A look at the harness tax, prompt caching, idle drain, and how today's agent tools really differ."/>
+<meta name="twitter:image" content="https://www.va7.dev/static/blog_thumbnails/3-beyond-llm-thumb.png"/>
+<meta name="twitter:creator" content="@vishal_va7"/>
+<meta name="theme-color" content="#120027ff"/>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.va7.dev/articles/beyond-the-llm"
+  },
+  "headline": "Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots",
+  "description": "A look at what actually separates AI agents, harnesses, and bots beyond the underlying model — the harness tax, prompt caching, idle drain, and how Claude Code, OpenCode, Antigravity, T3 Code, Grok Bot, and OpenMausBot compare.",
+  "image": "https://www.va7.dev/static/blog_thumbnails/3-beyond-llm-thumb.png",
+  "author": {
+    "@type": "Person",
+    "name": "Vishal Aidasani",
+    "url": "https://www.va7.dev"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Vishal Aidasani",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.va7.dev/static/image.png"
+    }
+  },
+  "datePublished": "2026-12-21T08:00:00+00:00",
+  "dateModified": "2026-12-21T08:00:00+00:00"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.va7.dev/"},
+    {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://www.va7.dev/articles"},
+    {"@type": "ListItem", "position": 3, "name": "Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots"}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block navigation %}
+<nav class="fixed top-0 inset-x-0 z-50 bg-[#111113]/75 backdrop-blur-xl border-b border-white/[0.04]">
+  <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="{{ url_for('homepage') }}" class="font-heading font-semibold text-lg tracking-tight text-white">Vishal Aidasani</a>
+    <div class="hidden sm:flex gap-8 text-sm font-medium">
+      <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors">About</a>
+      <a href="{{ url_for('homepage') }}#projects" class="hover:text-white transition-colors">Projects</a>
+      <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors">Experience</a>
+      <a href="{{ url_for('articles') }}" class="text-white nav-active">Articles</a>
+      <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors">Stack</a>
+      <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors">Contact</a>
+      <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-4 py-1.5 -my-1.5 rounded-lg border border-white/20 hover:bg-white/10 transition-colors ml-2">Resume</a>
+    </div>
+    <button id="mobile-menu-btn" class="sm:hidden p-2 -mr-2 text-zinc-400 hover:text-white transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    </button>
+  </div>
+</nav>
+<div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#111113] hidden flex-col items-center justify-center gap-8 text-2xl font-semibold sm:hidden">
+  <button id="mobile-menu-close" class="absolute top-6 right-6 p-2 text-zinc-400 hover:text-white transition-colors">
+    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+  </button>
+  <a href="{{ url_for('homepage') }}#about" class="hover:text-white transition-colors mobile-link">About</a>
+  <a href="{{ url_for('homepage') }}#projects" class="hover:text-white transition-colors mobile-link">Projects</a>
+  <a href="{{ url_for('homepage') }}#experience" class="hover:text-white transition-colors mobile-link">Experience</a>
+  <a href="{{ url_for('articles') }}" class="text-white mobile-link">Articles</a>
+  <a href="{{ url_for('homepage') }}#stack" class="hover:text-white transition-colors mobile-link">Stack</a>
+  <a href="{{ url_for('homepage') }}#contact" class="hover:text-white transition-colors mobile-link">Contact</a>
+  <a href="{{ url_for('static', filename='Vishal_Aidasani_Resume.pdf') }}" target="_blank" class="px-8 py-3 rounded-lg border border-white/20 hover:bg-white/10 transition-colors mt-4">Resume</a>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<main class="max-w-3xl mx-auto px-6 pt-32 pb-20">
+
+  <header class="mb-12">
+    <div class="flex items-center gap-3 mb-6">
+      <a href="{{ url_for('articles') }}" class="text-xs font-medium text-zinc-600 hover:text-zinc-400 transition-colors">&larr; Articles</a>
+      <span class="w-1 h-1 rounded-full bg-zinc-700"></span>
+      <span class="text-xs text-zinc-600">Dec 21, 2026</span>
+    </div>
+
+    <div class="flex flex-wrap gap-2 mb-6">
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">AI Agents</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Agent Harness</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">LLM</span>
+      <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Architecture</span>
+    </div>
+
+    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight mb-6">Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots</h1>
+
+    <p class="text-lg text-zinc-400 leading-relaxed mb-8">Past the model underneath, what actually separates Claude Code, OpenCode, Antigravity, T3 Code, Grok Bot, and OpenMausBot? Mostly the scaffolding wrapped around the same tool-calling loop — and the bill that comes with it.</p>
+
+    <div class="flex items-center gap-4 pb-8 border-b border-white/[0.04]">
+      <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden">
+        <img src="{{ url_for('static', filename='image.png') }}" alt="Vishal Aidasani" class="w-full h-full object-cover"/>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-white">Vishal Aidasani</p>
+        <p class="text-xs text-zinc-600">11 min read</p>
+      </div>
+      <a href="https://www.linkedin.com/pulse/beyond-llm-what-actually-separates-agents-harnesses-bots-aidasani-onfwf" target="_blank" rel="noopener" class="ml-auto text-xs font-medium text-zinc-600 hover:text-zinc-400 transition-colors flex items-center gap-1.5">
+        Read on LinkedIn
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <article class="article-content">
+
+    <!-- ARTICLE CONTENT START -->
+
+    <div class="my-8 rounded-xl overflow-hidden border border-white/[0.08]">
+      <img src="{{ url_for('static', filename='blog_thumbnails/3-beyond-llm-thumb.png') }}" alt="Beyond the LLM: What Actually Separates Agents, Harnesses, and Bots" class="w-full h-auto block object-cover" loading="lazy"/>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">In my last article, <a href="{{ url_for('article_agentix') }}" class="text-zinc-200 underline decoration-white/20 underline-offset-4 hover:decoration-white/60 transition-colors">Agentix in the Real World</a>, I stopped at a simple realization: once you strip away the hype, almost every agent framework runs on the same tool-calling loop, and the real problem quickly becomes trust. What do you let an agent change on its own, and what still needs a human to sign off?</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Recently, I was talking through the next layer of this with my friend <a href="https://in.linkedin.com/in/hetav2106" target="_blank" rel="noopener" class="text-zinc-200 underline decoration-white/20 underline-offset-4 hover:decoration-white/60 transition-colors">Hetav Shah</a>. We started with a question we assumed would have an easy answer online: if you look past which LLM is running underneath, what measurable parameters actually separate tools like Claude App, Claude Code, Claude Duet, OpenCode, Antigravity (agy), T3 Code, Grok Bot, and OpenMausBot?</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">We went looking for clean comparisons on token usage, latency, and trade-offs, and came up mostly empty. Almost every public benchmark compares models. Very few compare the scaffolding wrapped around them. Once we dug into the mechanics and actual benchmark data, it became clear why two tools running the exact same model can produce completely different bills and behavior.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Four Layers People Keep Mixing Up</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Part of the confusion comes from treating every AI coding or assistant tool as the same category, when they actually sit on four different layers.</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+        <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Layer 1 — Chat surface</p>
+        <p class="text-sm font-medium text-white mb-1.5">Claude desktop / web app</p>
+        <p class="text-xs text-zinc-400 leading-relaxed">Reactive request-response. Nothing enters the context window unless you paste, upload, or store it. You trigger every turn and act as the manual router between files.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+        <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Layer 2 — Agent harness</p>
+        <p class="text-sm font-medium text-white mb-1.5">Claude Code · OpenCode · Antigravity</p>
+        <p class="text-xs text-zinc-400 leading-relaxed">The execution shell around the model: system prompts, tool registries, terminal and file access, permission gates, and context compaction.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+        <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Layer 3 — Proactive bot</p>
+        <p class="text-sm font-medium text-white mb-1.5">Claude Duet · Grok Bot · OpenMausBot</p>
+        <p class="text-xs text-zinc-400 leading-relaxed">Always-on. Persistent environments with memory, scheduled routines, and external event triggers — no terminal prompt needed.</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+        <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1.5">Control plane</p>
+        <p class="text-sm font-medium text-white mb-1.5">T3 Code</p>
+        <p class="text-xs text-zinc-400 leading-relaxed">Not a model or harness — an air-traffic controller that launches, monitors, and coordinates the CLI harnesses already installed on your machine.</p>
+      </div>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Comparing T3 Code directly against Claude Code, or Claude Duet against OpenCode, misses the fact that they solve problems at completely different layers of the stack.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Numbers Behind the "Harness Tax"</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">When Hetav and I wanted proof of how much the harness alone changes token consumption, the clearest data came from the <span class="text-zinc-200">HarnessTax study</span> by researchers at UC Berkeley Sky Computing Lab and Arena, alongside independent CLI token audits. The UC Berkeley study evaluated 8 models across 3 production harnesses (Claude Code, Codex CLI, and Pi, a minimalist open-source harness with only 4 core tools: read, write, edit, and bash) on 4 coding benchmarks including SWE-bench Lite and Terminal-Bench.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The headline result was striking. Swapping harnesses while holding the model fixed produced no statistically significant difference in task success rates, moving pass rates by only a couple of percentage points. Yet execution costs swung wildly.</p>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-8">
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center">
+        <p class="font-heading text-2xl sm:text-3xl font-bold text-white mb-1">1.33x</p>
+        <p class="text-[11px] text-zinc-500 leading-snug">median cost overhead across equivalent runs</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center">
+        <p class="font-heading text-2xl sm:text-3xl font-bold text-white mb-1">5.1x</p>
+        <p class="text-[11px] text-zinc-500 leading-snug">worst-case cost multiple, same model</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center">
+        <p class="font-heading text-2xl sm:text-3xl font-bold text-white mb-1">80%+</p>
+        <p class="text-[11px] text-zinc-500 leading-snug">input tokens spent re-sending prompts &amp; schemas</p>
+      </div>
+      <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-center">
+        <p class="font-heading text-2xl sm:text-3xl font-bold text-white mb-1">3.0x</p>
+        <p class="text-[11px] text-zinc-500 leading-snug">Codex subagent cost jump with no pass-rate gain</p>
+      </div>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">On Terminal-Bench 4.0 with the same underlying Claude model, for example, Claude Code averaged $26.26 per run at roughly 28.6% success, while the minimalist Pi harness averaged $12.24 per run at roughly 33.3% success. More than double the cost, with zero accuracy gain. In another slice on Terminal-Bench 2.0, enabling subagents inside Codex pushed costs up by 3.0x without improving final pass rates.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The math behind why this happens comes down to stateless replay. An LLM API has no memory of the previous turn, so on every step of an agent loop, the harness has to resend the system prompt, the tool schemas, and the accumulated history. Audits of Turn-0 startup payloads (the tokens sent before you even type a task) show huge spreads:</p>
+
+    <div class="my-8 rounded-xl bg-[#141417] border border-white/[0.08] overflow-hidden">
+      <div class="px-4 py-2.5 bg-white/[0.02] border-b border-white/[0.06] flex items-center justify-between text-xs text-zinc-400 font-mono">
+        <span>Turn-0 startup payload</span>
+        <span class="text-zinc-600">tokens before you type anything</span>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3 text-xs sm:text-sm font-mono text-zinc-300">
+        <div class="flex items-center gap-3"><span class="w-24 shrink-0 text-zinc-500">Pi</span><div class="h-2 rounded-full bg-emerald-400/70" style="width: 8%"></div><span class="text-zinc-400">1.9k – 2.6k</span></div>
+        <div class="flex items-center gap-3"><span class="w-24 shrink-0 text-zinc-500">OpenCode</span><div class="h-2 rounded-full bg-sky-400/70" style="width: 22%"></div><span class="text-zinc-400">~7k</span></div>
+        <div class="flex items-center gap-3"><span class="w-24 shrink-0 text-zinc-500">Claude Code</span><div class="h-2 rounded-full bg-amber-400/70" style="width: 68%"></div><span class="text-zinc-400">21k – 33k</span></div>
+        <div class="flex items-center gap-3"><span class="w-24 shrink-0 text-zinc-500">Claude Code + MCP</span><div class="h-2 rounded-full bg-orange-400/70" style="width: 90%"></div><span class="text-zinc-400">up to ~65k</span></div>
+        <div class="flex items-center gap-3"><span class="w-24 shrink-0 text-zinc-500">Antigravity</span><div class="h-2 rounded-full bg-rose-400/70" style="width: 100%"></div><span class="text-zinc-400">~97k on routine tasks</span></div>
+      </div>
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Across CLI harnesses like Codex, OpenCode, and Antigravity, more than 80% of all input tokens read on sequential turns come from repeating system prompts and tool schemas rather than new user input.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Follow that arithmetic over a 20-turn coding session. Replaying a 7,000-token static prefix 20 times totals 140,000 input tokens of baseline scaffolding; replaying a 33,000-token prefix 20 times totals 660,000 input tokens, a 4.7x gap before counting a single file read or error trace.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Why Prompt Caching (and Breaking It) Changes Everything</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">The reason heavy harnesses don't bankrupt users on every session is provider-side prompt caching. On platforms like Anthropic's, cache reads are billed at a 90% discount (0.1x the regular input rate), while writing a fresh cache prefix costs 1.25x. Using that pricing math on a 33,000-token static prefix over 20 turns, a session with a clean cache pays (1.25 × 33,000) + (19 × 0.1 × 33,000), which comes out to roughly 104,000 token-equivalents instead of 660,000.</p>
+
+    <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] text-zinc-400 text-sm leading-relaxed mb-8">
+      <span class="text-white font-medium">The catch:</span> prompt caching is strictly prefix-based and time-limited. If a harness injects changing text into the system prompt (like a live timestamp, shifting memory recall, or reordered tool definitions), or if a developer pauses for 6 minutes to review a diff and exceeds an ephemeral 5-minute cache TTL, the prefix breaks. Every break forces another 1.25x cache write instead of a 0.1x read. A session that breaks cache even four or five times across pauses and tool changes quickly lands back in that 2x to 5x real-world cost multiplier.
+    </div>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">This explains a lot of subtle engineering choices you don't see on a marketing page. It is why Claude Code uses tiered 1-hour cache TTLs on primary context blocks, why OpenCode added configurable keep-alive pings to warm caches before expiry, and why OpenMausBot explicitly places dynamic per-turn memory recall inside the user message stream rather than mutating the system prompt.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">The Hidden Parameter in Proactive Bots: Idle Drain</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">For always-on bots, there is a second cost curve that coding benchmarks never capture: what the system spends when nothing happened.</p>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Suppose a proactive background bot wakes up every 2 hours (12 times a day, or 360 times a month) with a 30,000-token context made up of system rules, connector schemas, and recent feed state just to check your inbox or Slack. If 10 out of those 12 daily checks find nothing worth acting on, you are burning 300 × 30,000 = 9,000,000 input tokens a month purely on empty polling, before counting output reasoning tokens. If the harness instead runs a deterministic script check first (cost: 0 tokens) and only wakes the LLM on the 2 checks where something actually changed, monthly polling volume drops to 60 × 30,000 = 1,800,000 tokens — an instant 5x reduction with identical responsiveness.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">What Makes Each System Unique Apart From the LLM</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-8">Looking across the specific tools Hetav and I compared, the differences have very little to do with model weights and almost everything to do with these architectural choices.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">Anthropic's Lineup: Claude App, Claude Code, Claude Duet</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Within Anthropic's own lineup, the split is stark. The Claude desktop app keeps baseline overhead tiny because context only enters when you bring it, making it predictable for bounded thinking but tedious for multi-file engineering where you become the copy-paste bridge. Claude Code absorbs a heavy 21k to 33k+ Turn-0 payload in exchange for deep out-of-the-box tooling, tight Anthropic cache alignment, CLAUDE.md rules, /compact, and native OpenTelemetry cost exports, though it locks you into Anthropic's stack and still balloons if terminal outputs go unchecked. Claude Duet moves execution onto a cloud VM with its own browser and app connectors so it can message you first, trading manual effort for convenience while exposing you to background polling drain on heavyweight models.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">OpenCode</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">OpenCode takes an open-source, model-agnostic client-server design, decoupling its terminal UI from the core runtime. Its strengths are practical developer primitives: native LSP diagnostics that feed real compiler errors back into the loop, MCP support, Git-backed local snapshots for zero-token undo/redo, scoped subagents, and autoCompact near context limits (around 95%) alongside a lean ~7,000-token Turn-0 footprint. Its main trade-off is that supporting many providers cleanly means you rely on your own API keys or gateway settings and manage per-provider caching differences yourself.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">Google Antigravity (agy)</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Google Antigravity (agy) spans a CLI, an IDE, a parallel desktop app, and an SDK built around multi-agent workflows, on-demand skills, and explicit sandbox and execution policies (always-proceed, request-review, directory and command allowlists). That structure shines when a task genuinely benefits from parallel subagents and strict permission boundaries, though its rich default rules and orchestration layers generate high input-token velocity if you don't scope directories and compact deliberately.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">T3 Code</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">T3 Code sits above all of them as an open-source, Bring-Your-Own-Subscription control plane. Instead of replacing Claude Code, OpenCode, Antigravity, or Codex, it wraps them with zero token markup, giving every thread its own isolated Git worktree, inline diffs, cross-harness handoffs, and web or mobile approval controls. Its limitation is simply that it inherits the token habits, rate limits, and quirks of whichever CLI is running underneath.</p>
+
+    <h3 class="text-lg sm:text-xl font-heading font-semibold text-zinc-200 mt-8 mb-3">Grok Bot and OpenMausBot</h3>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">Grok Bot and OpenMausBot solve the persistent multi-agent problem from opposite ends. Grok Bot puts multiple named bots inside one persistent cloud Linux VM sharing the same filesystem and browser session, so you authenticate once and specialist bots collaborate in the cloud even when your laptop is asleep, at the cost of being tied to its hosted environment and xAI stack. OpenMausBot takes a local-first (or self-hosted VPS) approach shaped like a team messaging app, acting as a driver layer over existing CLIs and custom ACP engines with zero proxy markup. Its design directly targets the harness parameters above: isolated per-bot workspaces and markdown memory (MEMORY.md plus on-demand recall kept out of the static system prompt), toggleable tool groups per bot to shrink Turn-0 payloads, and scriptable routine pre-checks so idle schedules cost zero tokens. The trade-off is operational: you own the host setup, engine logins, and subscription limits yourself.</p>
+
+    <h2 class="text-xl sm:text-2xl font-heading font-semibold text-white mt-12 mb-4">Where This Leaves Me</h2>
+
+    <p class="text-zinc-400 leading-relaxed text-[15px] mb-6">In Agentix in the Real World, I wrote that an agent without tools is just a chatbot. After looking closely at the numbers behind these systems, I would add a second takeaway: once models cross the "good enough" bar, the harness is the product.</p>
+
+    <p class="text-zinc-500 leading-relaxed text-[15px] italic mb-8">The LLM sets the intelligence ceiling, but the harness decides your Turn-0 tax, whether your prompt cache holds or breaks, how fast context rots across turns, how safely work is isolated in sandboxes or Git worktrees, and whether background checks cost zero tokens or millions. Those are the parameters worth measuring next, long before arguing over which model won this week's leaderboard.</p>
+
+    <!-- ARTICLE CONTENT END -->
+
+  </article>
+
+  <footer class="mt-16 pt-8 border-t border-white/[0.04]">
+    <div class="flex items-center justify-between">
+      <a href="{{ url_for('articles') }}" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors">
+        &larr; All Articles
+      </a>
+      <a href="https://www.linkedin.com/pulse/beyond-llm-what-actually-separates-agents-harnesses-bots-aidasani-onfwf" target="_blank" rel="noopener" class="text-sm font-medium text-zinc-500 hover:text-white transition-colors flex items-center gap-2">
+        View on LinkedIn
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+  </footer>
+
+</main>
+
+{% endblock %}
+
+{% block extra_scripts %}
+{{ super() }}
+{% endblock %}
