@@ -64,6 +64,45 @@
 </script>
 {% endblock %}
 
+{% block extra_head_scripts %}
+<style>
+  .projects-carousel {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 2px 0 4px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .projects-carousel::-webkit-scrollbar {
+    display: none;
+  }
+  .projects-carousel-item {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 640px) {
+    .projects-carousel-item {
+      flex: 0 0 calc((100% - 1.25rem) / 2);
+    }
+  }
+  @media (min-width: 1024px) {
+    .projects-carousel-item {
+      flex: 0 0 calc((100% - 2.5rem) / 3);
+    }
+  }
+  .carousel-arrow-btn {
+    transition: color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+  }
+  .carousel-arrow-btn:disabled {
+    opacity: 0.3;
+    pointer-events: none;
+  }
+</style>
+{% endblock %}
+
 {% block navigation %}
 <nav class="fixed top-0 inset-x-0 z-50 bg-[#111113]/75 backdrop-blur-xl border-b border-white/[0.04]">
   <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -159,91 +198,102 @@
     </div>
   </header>
 
-  <section id="projects" class="py-24 border-t border-white/[0.04]">
-    <div class="flex items-center justify-between mb-12">
+  <section id="projects" class="py-16 border-t border-white/[0.04]">
+    <div class="flex items-center justify-between mb-8">
       <h2 class="section-marker font-heading text-2xl font-semibold text-white tracking-tight">Selected Work</h2>
       <div class="h-px bg-white/[0.04] flex-1 ml-6"></div>
+      <div class="shrink-0 ml-6 flex items-center gap-2">
+        <button type="button" id="projects-prev" class="carousel-arrow-btn w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08]" aria-label="Scroll projects left" aria-controls="projects-track">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+        </button>
+        <button type="button" id="projects-next" class="carousel-arrow-btn w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/[0.08]" aria-label="Scroll projects right" aria-controls="projects-track">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </button>
+      </div>
       <a href="{{ url_for('projects_index') }}" class="shrink-0 ml-6 text-sm font-medium text-zinc-500 hover:text-white transition-colors group inline-flex items-center gap-1.5">
         All projects
         <span class="transform group-hover:translate-x-0.5 transition-transform">&rarr;</span>
       </a>
     </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <a href="{{ url_for('mailorb') }}" class="reveal project-card group">
-        <div class="relative w-full aspect-[4/3] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
-          <img src="{{ url_for('static', filename='project_images/mailorb/1.webp') }}" alt="Mailorb &amp; Orb Suite - Custom-Domain Workspace Platform" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='project_images/mailorb/1.png') }}';" width="600" height="450"/>
-          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-green-500/10 border border-green-500/15 text-[11px] font-medium text-green-400/80 backdrop-blur-sm">Open Source</div>
+
+    <div id="projects-track" class="projects-carousel">
+      <a href="{{ url_for('orb') }}" class="reveal project-card projects-carousel-item group flex flex-col">
+        <div class="relative w-full aspect-[16/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+          <img src="{{ url_for('static', filename='project_images/orb/1.png') }}" alt="Orb Suite - An Open-Source Alternative to Google Workspace" class="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" width="600" height="338"/>
         </div>
-        <div class="p-7 flex flex-col justify-between flex-1">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors">Mailorb &amp; Orb Suite</h3>
-            <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-heading text-base font-semibold text-white group-hover:text-zinc-200 transition-colors">Orb Suite</h3>
+              <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed line-clamp-2 mb-4">Open-source alternative to Google Workspace — free custom-domain email (mail.va7.dev), CalDAV, Drive, WebRTC calls &amp; Android app.</p>
           </div>
-          <p class="text-sm text-zinc-500 leading-relaxed line-clamp-2 mb-5">Open-source custom-domain email &amp; workspace suite (Mail, CalDAV, CardDAV, Drive, WebRTC calls, MCP) with BYO Supabase Postgres and native Kotlin Android app.</p>
           <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Next.js 16</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">TypeScript</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">JMAP / WebRTC</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Kotlin</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Next.js</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">JMAP / WebRTC</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Kotlin</span>
           </div>
         </div>
       </a>
 
-      <a href="{{ url_for('lawprix') }}" class="reveal project-card group" data-delay="100">
-        <div class="relative w-full aspect-[4/3] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
-          <img src="{{ url_for('static', filename='project_images/lawprix/1.webp') }}" alt="LawPrix - Legal Tech Platform" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='project_images/lawprix/1.png') }}';" width="600" height="450"/>
+      <a href="{{ url_for('lawprix') }}" class="reveal project-card projects-carousel-item group flex flex-col" data-delay="80">
+        <div class="relative w-full aspect-[16/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+          <img src="{{ url_for('static', filename='project_images/lawprix/1.webp') }}" alt="LawPrix - Legal Tech Platform" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='project_images/lawprix/1.png') }}';" width="600" height="338"/>
         </div>
-        <div class="p-7 flex flex-col justify-between flex-1">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors">LawPrix</h3>
-            <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-heading text-base font-semibold text-white group-hover:text-zinc-200 transition-colors">LawPrix</h3>
+              <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed line-clamp-2 mb-4">Live multi-portal legal SaaS platform with ML-based case routing (scikit-learn) and async LLM assessment via OpenRouter.</p>
           </div>
-          <p class="text-sm text-zinc-500 leading-relaxed line-clamp-2 mb-5">Live multi-portal legal SaaS platform with ML-based case routing (scikit-learn) and async LLM assessment via OpenRouter, Celery &amp; Redis.</p>
           <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Django</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">React.js</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">scikit-learn</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">OpenRouter</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Django</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">React.js</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">scikit-learn</span>
           </div>
         </div>
       </a>
 
-      <a href="{{ url_for('nexus') }}" class="reveal project-card group" data-delay="100">
-        <div class="relative w-full aspect-[4/3] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
-          <img src="{{ url_for('static', filename='project_images/nexus/1.webp') }}" alt="Nexus - Student Resource Platform" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='project_images/nexus/1.png') }}';" width="600" height="450"/>
-          <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-green-500/10 border border-green-500/15 text-[11px] font-medium text-green-400/80 backdrop-blur-sm">1,200+ active</div>
+      <a href="{{ url_for('stayora') }}" class="reveal project-card projects-carousel-item group flex flex-col" data-delay="160">
+        <div class="relative w-full aspect-[16/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+          <img src="{{ url_for('static', filename='project_images/stayora/1.webp') }}" alt="Stayora - Smart Housing Management System" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" width="600" height="338"/>
         </div>
-        <div class="p-7 flex flex-col justify-between flex-1">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors">Nexus</h3>
-            <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-heading text-base font-semibold text-white group-hover:text-zinc-200 transition-colors">Stayora</h3>
+              <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed line-clamp-2 mb-4">Live multi-tenant smart housing management system with InsightFace attendance, Random Forest meal prediction, and Razorpay billing.</p>
           </div>
-          <p class="text-sm text-zinc-500 leading-relaxed line-clamp-2 mb-5">Zero-login student resource platform aggregating course materials through a Flask caching proxy (~98% hit rate), serving 1,200+ users.</p>
           <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Python</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Flask</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">React</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Google Drive API</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Django</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">React 19</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">PostgreSQL</span>
           </div>
         </div>
       </a>
 
-      <a href="{{ url_for('stayora') }}" class="reveal project-card group" data-delay="200">
-        <div class="relative w-full aspect-[4/3] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
-          <img src="{{ url_for('static', filename='project_images/stayora/1.webp') }}" alt="Stayora - Smart Housing Management System" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy"/>
+      <a href="{{ url_for('nexus') }}" class="reveal project-card projects-carousel-item group flex flex-col" data-delay="240">
+        <div class="relative w-full aspect-[16/9] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
+          <img src="{{ url_for('static', filename='project_images/nexus/1.webp') }}" alt="Nexus - Student Resource Platform" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" onerror="this.onerror=null;this.src='{{ url_for('static', filename='project_images/nexus/1.png') }}';" width="600" height="338"/>
+          <div class="absolute top-3 right-3 px-2 py-0.5 rounded-md bg-green-500/10 border border-green-500/15 text-[10px] font-medium text-green-400/80 backdrop-blur-sm">1,200+ active</div>
         </div>
-        <div class="p-7 flex flex-col justify-between flex-1">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors">Stayora</h3>
-            <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+        <div class="p-5 flex flex-col justify-between flex-1">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-heading text-base font-semibold text-white group-hover:text-zinc-200 transition-colors">Nexus</h3>
+              <span class="text-xs font-medium text-zinc-600 group-hover:text-zinc-400 transition-colors">&rarr;</span>
+            </div>
+            <p class="text-xs text-zinc-500 leading-relaxed line-clamp-2 mb-4">Zero-login student resource platform aggregating course materials through a Flask caching proxy (~98% hit rate), serving 1,200+ users.</p>
           </div>
-          <p class="text-sm text-zinc-500 leading-relaxed line-clamp-2 mb-5">Live multi-tenant smart housing management system with InsightFace attendance, Random Forest meal prediction, and Razorpay billing.</p>
           <div class="flex flex-wrap gap-1.5 mt-auto">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">Django</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">React 19</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">PostgreSQL</span>
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">scikit-learn</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Python</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Flask</span>
+            <span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.06] text-[10px] font-medium text-zinc-500">Drive API</span>
           </div>
         </div>
       </a>
@@ -406,8 +456,8 @@
     </div>
   </section>
 
-  <section id="certifications" class="py-24 border-t border-white/[0.04]">
-    <div class="flex items-center justify-between mb-12">
+  <section id="certifications" class="py-16 border-t border-white/[0.04]">
+    <div class="flex items-center justify-between mb-8">
       <h2 class="section-marker font-heading text-2xl font-semibold text-white tracking-tight">Certifications</h2>
       <div class="h-px bg-white/[0.04] flex-1 ml-6"></div>
       <a href="{{ url_for('badges') }}" class="shrink-0 ml-6 text-sm font-medium text-zinc-500 hover:text-white transition-colors group inline-flex items-center gap-1.5">
@@ -416,24 +466,22 @@
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
       {% for badge in badges %}
-      <a href="{{ url_for('badge', badge_id=badge.id) }}" class="reveal project-card group"{% if loop.index0 %} data-delay="{{ loop.index0 * 100 }}"{% endif %}>
-        <div class="relative w-full aspect-[4/3] bg-[#111113] overflow-hidden border-b border-white/[0.04]">
-          <img src="{{ url_for('static', filename=badge.thumb) }}" alt="{{ badge.alt }}" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy"/>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0d0d0f]/60 to-transparent pointer-events-none"></div>
+      <a href="{{ url_for('badge', badge_id=badge.id) }}" class="reveal project-card group flex items-center gap-4 p-4"{% if loop.index0 %} data-delay="{{ loop.index0 * 60 }}"{% endif %}>
+        <div class="relative w-20 h-16 shrink-0 rounded-md bg-[#111113] overflow-hidden border border-white/[0.06]">
+          <img src="{{ url_for('static', filename=badge.thumb) }}" alt="{{ badge.alt }}" class="w-full h-full object-cover object-center transform group-hover:scale-105 transition-transform duration-500 ease-out" loading="lazy"/>
         </div>
-        <div class="p-7 flex flex-col justify-between flex-1">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="px-2.5 py-1 rounded-md bg-white/[0.04] border border-white/[0.06] text-[11px] font-medium text-zinc-500">{{ badge.issuer }}</span>
-            <span class="text-xs text-zinc-600 ml-auto">{{ badge.date }}</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-medium text-zinc-500 truncate">{{ badge.issuer }}</span>
+            <span class="text-[11px] text-zinc-600 shrink-0">{{ badge.date }}</span>
           </div>
-          <h3 class="font-heading text-lg font-semibold text-white group-hover:text-zinc-200 transition-colors mb-3">{{ badge.title }}</h3>
-          <p class="text-sm text-zinc-500 leading-relaxed line-clamp-3 mb-5">{{ badge.description }}</p>
-          <div class="flex items-center gap-2 mt-auto text-xs font-medium text-zinc-600 group-hover:text-emerald-400 transition-colors">
+          <h3 class="font-heading text-sm font-semibold text-white group-hover:text-zinc-200 transition-colors line-clamp-2 leading-tight mb-1">{{ badge.title }}</h3>
+          <span class="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-600 group-hover:text-emerald-400 transition-colors">
             View credential
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </div>
+          </span>
         </div>
       </a>
       {% endfor %}
@@ -700,4 +748,33 @@
 {% block extra_scripts %}
 {{ super() }}
 <script src="{{ url_for('static', filename='js/contact-form.js') }}"></script>
+<script>
+(function () {
+  var track = document.getElementById('projects-track');
+  var prev = document.getElementById('projects-prev');
+  var next = document.getElementById('projects-next');
+  if (!track || !prev || !next) return;
+
+  function updateButtons() {
+    var max = track.scrollWidth - track.clientWidth;
+    prev.disabled = max <= 2 || track.scrollLeft <= 2;
+    next.disabled = max <= 2 || track.scrollLeft >= max - 2;
+  }
+
+  function step() {
+    var card = track.querySelector('.projects-carousel-item');
+    return card ? card.getBoundingClientRect().width + 20 : 320;
+  }
+
+  prev.addEventListener('click', function () {
+    track.scrollBy({ left: -step(), behavior: 'smooth' });
+  });
+  next.addEventListener('click', function () {
+    track.scrollBy({ left: step(), behavior: 'smooth' });
+  });
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+})();
+</script>
 {% endblock %}

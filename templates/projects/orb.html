@@ -1,25 +1,25 @@
 {% extends "projects/project_base.html" %}
 
 {% block seo %}
-<title>Mailorb &amp; Orb Suite — Case Study | Vishal Aidasani</title>
-<meta name="description" content="Case study of Mailorb &amp; Orb Suite — an open-source, multi-tenant custom-domain email and workspace platform powered by JMAP, CalDAV, CardDAV, WebRTC, MCP, and native Android."/>
-<meta name="keywords" content="mailorb case study, orb suite, custom domain email, jmap caldav carddav server, multi-tenant nextjs supabase, webrtc video calls, kotlin jetpack compose android, model context protocol mcp, vishal aidasani, va7"/>
-<link rel="canonical" href="https://www.va7.dev/projects/mailorb"/>
+<title>Orb Suite — Case Study | Vishal Aidasani</title>
+<meta name="description" content="Orb Suite is an open-source alternative to Google Workspace — custom-domain email (mail.va7.dev), CalDAV calendars, booking links, Drive storage, WebRTC calls, and a native Android app."/>
+<meta name="keywords" content="orb suite, mailorb, open source alternative to google workspace, custom domain email free, orb.va7.dev, mail.va7.dev, jmap caldav carddav server, multi-tenant nextjs supabase, webrtc calls, kotlin android app, vishal aidasani, va7"/>
+<link rel="canonical" href="https://www.va7.dev/projects/orb"/>
 
 <meta property="og:type" content="article"/>
-<meta property="og:url" content="https://www.va7.dev/projects/mailorb"/>
-<meta property="og:title" content="Mailorb &amp; Orb Suite Case Study — Custom-Domain Workspace Platform"/>
-<meta property="og:description" content="How Mailorb &amp; Orb Suite combines JMAP email, CalDAV/CardDAV sync, WebRTC calls, BYO Supabase PostgreSQL, AI agent workflows, and a native Android client."/>
-<meta property="og:image" content="https://www.va7.dev/static/project_images/mailorb/1.png"/>
-<meta property="og:image:width" content="1200"/>
-<meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Mailorb &amp; Orb Suite custom-domain workspace ecosystem"/>
+<meta property="og:url" content="https://www.va7.dev/projects/orb"/>
+<meta property="og:title" content="Orb Suite — An Open-Source Alternative to Google Workspace"/>
+<meta property="og:description" content="Free custom-domain email (mail.va7.dev), calendars, booking, Drive, contacts, WebRTC calls, and a native Android app running on your own Supabase database."/>
+<meta property="og:image" content="https://www.va7.dev/static/project_images/orb/1.png"/>
+<meta property="og:image:width" content="2560"/>
+<meta property="og:image:height" content="1440"/>
+<meta property="og:image:alt" content="Orb Suite open-source workspace platform"/>
 
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:url" content="https://www.va7.dev/projects/mailorb"/>
-<meta name="twitter:title" content="Mailorb &amp; Orb Suite Case Study — Custom-Domain Workspace Platform"/>
-<meta name="twitter:description" content="How Mailorb &amp; Orb Suite combines JMAP email, CalDAV/CardDAV sync, WebRTC calls, BYO Supabase PostgreSQL, AI agent workflows, and a native Android client."/>
-<meta name="twitter:image" content="https://www.va7.dev/static/project_images/mailorb/1.png"/>
+<meta name="twitter:url" content="https://www.va7.dev/projects/orb"/>
+<meta name="twitter:title" content="Orb Suite — An Open-Source Alternative to Google Workspace"/>
+<meta name="twitter:description" content="Free custom-domain email (mail.va7.dev), calendars, booking, Drive, contacts, WebRTC calls, and a native Android app running on your own Supabase database."/>
+<meta name="twitter:image" content="https://www.va7.dev/static/project_images/orb/1.png"/>
 
 <script type="application/ld+json">
 {
@@ -28,7 +28,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.va7.dev/"},
     {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.va7.dev/projects"},
-    {"@type": "ListItem", "position": 3, "name": "Mailorb & Orb Suite"}
+    {"@type": "ListItem", "position": 3, "name": "Orb Suite"}
   ]
 }
 </script>
@@ -37,14 +37,14 @@
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Mailorb & Orb Suite",
+  "name": "Orb Suite",
   "alternateName": ["Mailorb", "Orb Suite"],
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web, Android",
   "browserRequirements": "Requires JavaScript",
   "url": "https://orb.va7.dev",
-  "image": "https://www.va7.dev/static/project_images/mailorb/1.webp",
-  "description": "Multi-tenant and self-hostable custom-domain email and workspace suite (Mailorb, Calorb, Bookorb, Driveorb, Contactorb, Callorb) with BYO PostgreSQL/Supabase storage, JMAP/CalDAV/CardDAV protocols, WebRTC calls, MCP server, and native Kotlin Android app.",
+  "image": "https://www.va7.dev/static/project_images/orb/1.png",
+  "description": "An open-source alternative to Google Workspace uniting Mailorb (mail.va7.dev), Calorb, Bookorb, Driveorb, Contactorb, and Callorb with BYO PostgreSQL/Supabase storage, JMAP/CalDAV/CardDAV sync, WebRTC calls, MCP server, and native Kotlin Android app.",
   "inLanguage": "en",
   "author": {
     "@type": "Person",
@@ -55,24 +55,36 @@
 </script>
 {% endblock %}
 
-{% block project_image %}{{ url_for('static', filename='project_icons/mailorb.png') }}{% endblock %}
-{% block project_title_alt %}Mailorb Icon{% endblock %}
-{% block project_tag %}Workspace Suite / Email &amp; Protocols{% endblock %}
-{% block project_title %}Mailorb &amp; Orb Suite{% endblock %}
-{% block project_subtitle %}An open-source, multi-tenant custom-domain email and collaboration suite (Mailorb, Calorb, Bookorb, Driveorb, Contactorb, Callorb) with bring-your-own Supabase PostgreSQL databases, JMAP/CalDAV/CardDAV sync, WebRTC calls, AI agent workflows, and a native Android client.{% endblock %}
+{% block project_image %}{{ url_for('static', filename='project_icons/orb-suite.png') }}{% endblock %}
+{% block project_title_alt %}Orb Suite Icon{% endblock %}
+{% block project_tag %}Open-Source Alternative to Google Workspace{% endblock %}
+{% block project_title %}Orb Suite{% endblock %}
+{% block project_subtitle %}An open-source alternative to Google Workspace — uniting Mailorb (mail.va7.dev), Calorb, Bookorb, Driveorb, Contactorb, and Callorb on your own Supabase database, custom domains, and native Android client.{% endblock %}
 {% block project_action_url %}https://orb.va7.dev{% endblock %}
 {% block project_action_text %}Visit Orb Suite{% endblock %}
-{% block project_role %}Creator &amp; Lead Engineer{% endblock %}
+{% block project_role %}Creator{% endblock %}
 {% block project_timeline %}2026 – Present{% endblock %}
 {% block project_stat_title %}Status{% endblock %}
 {% block project_stat_value %}Live (orb.va7.dev){% endblock %}
 
 {% block project_screenshots %}
 <div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
-  <img src="{{ url_for('static', filename='project_images/mailorb/1.webp') }}" alt="Orb Suite — Free Domain Mails &amp; Full Workspace Suite" class="w-full h-full object-cover object-center"/>
+  <img src="{{ url_for('static', filename='project_images/orb/1.png') }}" alt="Orb Suite (orb.va7.dev) — Workspace overview and unified suite" class="w-full h-full object-cover object-top"/>
 </div>
 <div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
-  <img src="{{ url_for('static', filename='project_images/mailorb/2.webp') }}" alt="Mailorb Workspace Apps — Mail, Calendar, Booking, Drive, Contacts, and Calls" class="w-full h-full object-cover object-center"/>
+  <img src="{{ url_for('static', filename='project_images/orb/2.png') }}" alt="Orb Suite — Six integrated apps: Mailorb, Calorb, Bookorb, Driveorb, Contactorb, Callorb" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project_images/orb/5.png') }}" alt="Mailorb Cloud (mail.va7.dev) — Priority inbox & custom-domain routing" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project_images/orb/3.png') }}" alt="Orb Suite Privacy — Bring your own Supabase DB & self-hosting" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[280px] sm:w-[500px] aspect-[16/9] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project_images/orb/4.png') }}" alt="Mailorb for Android — QR pairing and Credential Manager Passkeys" class="w-full h-full object-cover object-top"/>
+</div>
+<div class="w-[140px] sm:w-[250px] aspect-[9/16] shrink-0 snap-center rounded-xl overflow-hidden border border-white/[0.05] bg-[#0d0d0f] shadow-lg">
+  <img src="{{ url_for('static', filename='project_images/orb/mobile-1.png') }}" alt="Orb Suite mobile responsive view" class="w-full h-full object-cover object-top"/>
 </div>
 {% endblock %}
 
@@ -94,7 +106,7 @@
   Early-stage teams, indie founders, and developers routinely pay \$6–\$14 per user every month just to send and receive email from their own domains alongside basic calendars, file sharing, booking links, and video calls. Worse, hosted workspace providers lock all team correspondence and files inside proprietary silos.
 </p>
 <p class="text-lg leading-relaxed mb-12">
-  Orb Suite was engineered to replace closed per-seat SaaS bundles with an open, protocol-first workspace where users can run either the single-team open-source edition on their own infrastructure or use <a href="https://mail.va7.dev" target="_blank" rel="noopener noreferrer">mail.va7.dev</a> by connecting their own Supabase PostgreSQL database, object storage bucket, and mail transport keys.
+  <a href="https://orb.va7.dev" target="_blank" rel="noopener noreferrer">Orb Suite</a> was built as an open-source alternative to Google Workspace. Teams can either self-host the single-team edition on Vercel, Docker, or Cloudflare Workers, or launch immediately on <a href="https://mail.va7.dev" target="_blank" rel="noopener noreferrer">Mailorb Cloud (mail.va7.dev)</a> by connecting their own Supabase PostgreSQL database, private object storage bucket, and custom-domain mail keys.
 </p>
 
 <div class="h-px w-full bg-gradient-to-r from-transparent via-white/[0.06] to-transparent my-16"></div>
@@ -276,10 +288,11 @@
 
 <div class="p-6 rounded-lg bg-white/[0.02] border border-white/[0.05] flex flex-wrap items-center justify-between gap-4">
   <div>
-    <h3 class="font-heading text-base font-semibold text-white mb-1">Explore Live &amp; Source</h3>
-    <p class="text-sm text-zinc-500">Landing overview, hosted cloud workspace, and open-source repositories.</p>
+    <h3 class="font-heading text-base font-semibold text-white mb-1">Launch Orb Suite &amp; Mailorb</h3>
+    <p class="text-sm text-zinc-500">Explore the suite overview, start your free workspace on mail.va7.dev, or deploy from source.</p>
   </div>
   <div class="flex flex-wrap gap-3">
+    <a href="https://orb.va7.dev" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" class="px-4 py-2 rounded-md bg-white text-black text-xs font-semibold hover:bg-zinc-200 transition-colors">orb.va7.dev</a>
     <a href="https://mail.va7.dev" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-white hover:bg-white/10 transition-colors">mail.va7.dev</a>
     <a href="https://github.com/Vishal-2209/mailorb" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-colors">Web Repo</a>
     <a href="https://github.com/Vishal-2209/mailorb-android" target="_blank" rel="noopener noreferrer" style="text-decoration: none;" class="px-4 py-2 rounded-md bg-white/5 border border-white/10 text-xs font-medium text-zinc-300 hover:text-white hover:bg-white/10 transition-colors">Android Repo</a>

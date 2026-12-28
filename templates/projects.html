@@ -2,23 +2,23 @@
 
 {% block seo %}
 <title>Projects | Vishal Aidasani</title>
-<meta name="description" content="All projects by Vishal Aidasani — Mailorb &amp; Orb Suite, LawPrix, Stayora and Nexus. Production apps built with Next.js, Django, Flask, React, PostgreSQL, Kotlin, and AI."/>
-<meta name="keywords" content="vishal aidasani projects, mailorb orb suite, stayora pg management, lawprix legal tech, nexus student platform, nextjs django react developer portfolio, va7"/>
+<meta name="description" content="All projects by Vishal Aidasani — Orb Suite, LawPrix, Stayora and Nexus. Production apps built with Next.js, Django, Flask, React, PostgreSQL, Kotlin, and AI."/>
+<meta name="keywords" content="vishal aidasani projects, orb suite, mailorb, stayora pg management, lawprix legal tech, nexus student platform, nextjs django react developer portfolio, va7"/>
 <link rel="canonical" href="https://www.va7.dev/projects"/>
 
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://www.va7.dev/projects"/>
 <meta property="og:title" content="Projects | Vishal Aidasani"/>
-<meta property="og:description" content="All projects by Vishal Aidasani — Mailorb &amp; Orb Suite, LawPrix, Stayora and Nexus. Production apps built with Next.js, Django, Flask, React, PostgreSQL, Kotlin, and AI."/>
+<meta property="og:description" content="All projects by Vishal Aidasani — Orb Suite, LawPrix, Stayora and Nexus. Production apps built with Next.js, Django, Flask, React, PostgreSQL, Kotlin, and AI."/>
 <meta property="og:image" content="https://www.va7.dev/static/og-cover.png"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Projects by Vishal Aidasani — Mailorb, Stayora, LawPrix and Nexus"/>
+<meta property="og:image:alt" content="Projects by Vishal Aidasani — Orb Suite, Stayora, LawPrix and Nexus"/>
 
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:url" content="https://www.va7.dev/projects"/>
 <meta name="twitter:title" content="Projects | Vishal Aidasani"/>
-<meta name="twitter:description" content="All projects by Vishal Aidasani — Mailorb &amp; Orb Suite, LawPrix, Stayora and Nexus. Production apps built with Next.js, Django, Flask, React, PostgreSQL, Kotlin, and AI."/>
+<meta name="twitter:description" content="All projects by Vishal Aidasani — Orb Suite, LawPrix, Stayora and Nexus. Production apps built with Next.js, Django, Flask, React, PostgreSQL, Kotlin, and AI."/>
 <meta name="twitter:image" content="https://www.va7.dev/static/og-cover.png"/>
 
 <script type="application/ld+json">
@@ -44,7 +44,7 @@
   "itemListOrder": "https://schema.org/ItemListOrderDescending",
   "numberOfItems": 4,
   "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Mailorb & Orb Suite", "url": "https://www.va7.dev/projects/mailorb"},
+    {"@type": "ListItem", "position": 1, "name": "Orb Suite", "url": "https://www.va7.dev/projects/orb"},
     {"@type": "ListItem", "position": 2, "name": "LawPrix", "url": "https://www.va7.dev/projects/lawprix"},
     {"@type": "ListItem", "position": 3, "name": "Stayora", "url": "https://www.va7.dev/projects/stayora"},
     {"@type": "ListItem", "position": 4, "name": "Nexus", "url": "https://www.va7.dev/projects/nexus"}
@@ -103,10 +103,11 @@
   </header>
 
   {% set projects = [
-    {'name': 'Mailorb & Orb Suite', 'domain': 'orb.va7.dev',     'endpoint': 'mailorb',  'live': 'https://orb.va7.dev',     'icon': 'project_icons/mailorb.png'},
-    {'name': 'LawPrix',             'domain': 'lawprix.va7.dev', 'endpoint': 'lawprix',  'live': 'https://lawprix.va7.dev', 'icon': 'project_icons/lawprix.png'},
-    {'name': 'Stayora',             'domain': 'stayora.va7.dev', 'endpoint': 'stayora',  'live': 'https://stayora.va7.dev', 'icon': 'project_icons/stayora.png'},
-    {'name': 'Nexus',               'domain': 'nexus.va7.dev',   'endpoint': 'nexus',    'live': 'https://nexus.va7.dev',   'icon': 'project_icons/nexus.png'}
+    {'name': 'Orb Suite',     'domain': 'orb.va7.dev · Open-source Google Workspace alternative', 'endpoint': 'orb',     'live': 'https://orb.va7.dev',     'icon': 'project_icons/orb-suite.png'},
+    {'name': 'Mailorb',       'domain': 'mail.va7.dev · Custom-domain mail & workspace cloud',   'endpoint': 'orb',     'live': 'https://mail.va7.dev',    'icon': 'project_icons/mailorb.png'},
+    {'name': 'LawPrix',       'domain': 'lawprix.va7.dev',                                       'endpoint': 'lawprix', 'live': 'https://lawprix.va7.dev', 'icon': 'project_icons/lawprix.png'},
+    {'name': 'Stayora',       'domain': 'stayora.va7.dev',                                       'endpoint': 'stayora', 'live': 'https://stayora.va7.dev', 'icon': 'project_icons/stayora.png'},
+    {'name': 'Nexus',         'domain': 'nexus.va7.dev',                                         'endpoint': 'nexus',   'live': 'https://nexus.va7.dev',   'icon': 'project_icons/nexus.png'}
   ] %}
 
   <section class="flex flex-col gap-3 sm:gap-4">
