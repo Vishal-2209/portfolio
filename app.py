@@ -25,6 +25,15 @@ def links():
 def projects_index():
     return render_template('projects.html')
 
+@app.route('/projects/mailorb')
+def mailorb():
+    return render_template('projects/mailorb.html')
+
+@app.route('/projects/orb')
+def orb_suite():
+    """Alias for Orb Suite -> canonical Mailorb & Orb Suite case study."""
+    return redirect(url_for('mailorb'), code=301)
+
 @app.route('/projects/lawprix')
 def lawprix():
     return render_template('projects/lawprix.html')
@@ -55,6 +64,10 @@ def project_2():
 @app.route('/projects/3')
 def project_3():
     return redirect(url_for('nexus'), code=301)
+
+@app.route('/projects/4')
+def project_4():
+    return redirect(url_for('mailorb'), code=301)
 
 
 # Certifications / badges
